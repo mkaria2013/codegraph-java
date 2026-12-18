@@ -3,7 +3,7 @@
 Java extractor for [CodeGraph](https://github.com/mkaria2013/codegraph-forge), the Forge app that lets Jira and Rovo
 answer questions about a codebase from a call graph, without reading the source files.
 
-`codegraph-java` reads a Java project (Spring Boot, JPA/Hibernate) from source and writes the same graph format that
+`codegraph-java` reads a Java project (Spring Boot, JAX-RS, Micronaut, JPA/Hibernate, MyBatis) from source and writes the same graph format that
 the .NET extractor ([codegraph-dotnet](https://github.com/mkaria2013/codegraph-dotnet)) writes. The Forge app stores
 both. The Rovo agent "CodeGraph Navigator" then answers the same questions for Java and for .NET:
 
@@ -18,8 +18,8 @@ both. The Rovo agent "CodeGraph Navigator" then answers the same questions for J
 Java sources -> core pass -> Spring pass -> persistence pass -> git pass -> graph JSON -> signed upload to Forge
 ```
 
-- **Source only.** The extractor parses `.java`, `.sql` and `hbm.xml` files. It does not build the project, does not
-  run its code and does not download its dependencies. Any Java version up to 21 is read; no matching JDK is needed.
+- **Source only.** The extractor parses `.java`, `.sql`, `hbm.xml` and MyBatis mapper `.xml` files. It does not build the project, does not
+  run its code and does not download its dependencies. Any Java version up to 21 is read, and the Java 22 unnamed variable `_`; no matching JDK is needed.
 - **A wrong fact is worse than a missing fact.** When the extractor is not sure about a call or a table, it adds no
   link and counts the case in the `Quality:` line.
 - Annotations are matched by name, so the Spring and JPA jars are not needed on the class path.
@@ -30,8 +30,11 @@ Java sources -> core pass -> Spring pass -> persistence pass -> git pass -> grap
 |---|---|
 | Code | Classes, interfaces, enums, records, methods, constructors, fields, constants; call links; interface-to-implementation links; Lombok getters, setters and builders |
 | Spring | `@RestController`, `@Controller`, `@RequestMapping` and the `@GetMapping` family, routes from constants and from API interfaces, `@Service`, `@Repository`, `@Component`, `@Scheduled`, listeners and runners |
+| JAX-RS (Quarkus, Dropwizard, Jakarta REST) | `@Path` with `@GET`, `@POST` and the other verbs, API interfaces, sub-resource locators (a `@Path` method that gives another resource class) |
+| Micronaut | `@Controller("/path")` with `@Get`, `@Post`, `@Put`, `@Delete`, `@Patch` |
 | JPA / Hibernate | `@Entity`, `@Table`, inheritance, `@SecondaryTable`, `@JoinTable`, `@ElementCollection`, relations as table joins, `hbm.xml` classes |
 | Spring Data | Derived query methods, `@Query` (JPQL and native), `@Modifying`, named queries, `@Procedure`, inherited `save` / `findById` / `delete` per repository |
+| MyBatis | Mapper XML files (`select`, `insert`, `update`, `delete`, `include`, dynamic tags) and the `@Select`, `@Insert`, `@Update`, `@Delete` annotations |
 | Other data access | `EntityManager`, Hibernate `Session`, Criteria, `JdbcTemplate`, `NamedParameterJdbcTemplate`, `JdbcClient`, `SimpleJdbcCall`, plain JDBC with constant SQL |
 | SQL files | Tables, foreign keys, views, procedures and functions with the tables they read and write (Flyway and Liquibase SQL included) |
 | Git | The last 300 commits with changed files, for the Jira issue impact panel |
@@ -112,6 +115,32 @@ verifies each one against the source text with an independent script.
 - Every tool answer was equal to a full reference walk of the graph (40 of 40 questions per project; 36 of 36 on petclinic).
 - No file failed to parse in any of the four projects.
 
+### Wider run on ten more projects
+
+A second run checks that the extractor finishes on projects with other frameworks. Each project was extracted once,
+with no change to its files. All ten finished with exit code 0, and every Java file parsed (18,567 of 18,567).
+
+| Project | Stack | Java files | Time | Nodes | Routes | Tables | Table links |
+|---|---|---|---|---|---|---|---|
+| mybatis/jpetstore-6 | Spring MVC, MyBatis | 45 | 3 s | 578 | 22 | 13 | 36 |
+| spring-boot-realworld-example-app | Spring Boot, MyBatis XML | 116 | 3 s | 715 | 19 | 7 | 80 |
+| macrozheng/mall | Spring Boot, MyBatis XML | 523 | 8 s | 17,259 | 246 | 76 | 948 |
+| quarkus-quickstarts | Quarkus, JAX-RS | 648 | 5 s | 2,547 | 284 | 26 | 8 |
+| dropwizard | Dropwizard, JAX-RS | 932 | 17 s | 9,975 | 42 | 6 | 12 |
+| micronaut-starter | Micronaut | 886 | 6 s | 7,934 | 12 | 0 | 0 |
+| BroadleafCommerce | Spring MVC, Hibernate | 2,987 | 19 s | 35,036 | 96 | 180 | 148 |
+| Keycloak | JAX-RS sub-resources, JPA | 8,868 | 78 s | 123,611 | 426 | 106 | 644 |
+| halo | Spring WebFlux functional routes | 1,516 | 17 s | 15,894 | 0 | 1 | 0 |
+| Jenkins | Stapler, no database | 2,046 | 25 s | 30,178 | 0 | 0 | 0 |
+
+- The 1,053 MyBatis table links of mall, realworld and jpetstore were each checked against the mapper XML text
+  (table name present in the statement, read or write kind equal): 1,053 of 1,053 correct.
+- The 426 Keycloak routes were each checked against the annotations in the source. Known routes of the Keycloak
+  Admin REST API are equal, for example `/admin/realms/{realm}/users/{user-id}`.
+- halo and Jenkins do not declare routes with annotations (see Known limits). Their call graphs are complete.
+- This run checks that the extractor finishes and that the new links are correct. It does not repeat the random
+  sample precision check of the first table.
+
 Token saving for "who calls X", on 20 random service and repository methods with 2 to 30 callers per project. The
 ratio is the tokens an agent reads with a text search (the first 400 lines of each file that contains the name)
 divided by the tokens of the CodeGraph answer:
@@ -129,6 +158,11 @@ On a very small project the saving is small (spring-petclinic: 3 methods in the 
 - Calls that the extractor cannot resolve get no link. On the two large projects about 72,000 calls are counted as
   unresolved; most are in test code or are chained calls on library types.
 - SQL that is built at run time (for example with a `StringBuilder`) gives no table link. The case is counted as `sqlDynamic`.
+- Routes that are not declared with annotations give no route: Spring WebFlux `RouterFunction` routes, servlets,
+  Jenkins Stapler, Struts. The call graph of such a project is still complete.
+- A JAX-RS sub-resource that more than one locator gives shows its shortest path as the route. A locator whose
+  type is known only at run time gives no route.
+- A MyBatis statement whose table name is a `${...}` substitution gives no table link.
 - Not read: MongoDB and other non-JPA repositories, JPQL in XML files, annotations on getters instead of fields,
   a `@ManyToMany` relation without `@JoinTable`.
 - Kotlin and Groovy sources are not read.
