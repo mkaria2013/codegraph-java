@@ -46,6 +46,7 @@ public final class Main {
             "  --url-file FILE    file with the upload URL (default: %TEMP%\\cg-upload-url.txt; or env CODEGRAPH_UPLOAD_URL)",
             "  --classpath LIST   jar files, separated by ';' (better symbol resolution)",
             "  --no-git           do not read git commits",
+            "  --no-tests         do not read test sources (smaller graph; test coverage is then not shown)",
             "  --max-commits N    number of commits to read (default 300)",
             "  --verbose          more output",
             "  --version          print the version",
@@ -75,6 +76,7 @@ public final class Main {
                         }
                     }
                     case "--no-git" -> o.git = false;
+                    case "--no-tests" -> o.includeTests = false;
                     case "--max-commits" -> {
                         o.maxCommits = Integer.parseInt(value(args, ++i, a));
                         if (o.maxCommits < 0) throw new IllegalArgumentException("--max-commits must not be negative.");

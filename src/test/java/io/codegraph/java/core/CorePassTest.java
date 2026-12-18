@@ -157,6 +157,23 @@ class CorePassTest extends CoreTestBase {
         assertTrue(c.stats.get("callsLombok") >= 5);
     }
 
+    @Test void java22UnnamedVariable() throws Exception {
+        ExtractionContext c = run(Map.of(M + "U.java", """
+                package p;
+                import java.util.*;
+                class U {
+                    void target() { }
+                    void f(Map<String, String> m) {
+                        m.computeIfPresent("a", (_, v) -> { target(); return v; });
+                        m.forEach((k, _) -> target());
+                    }
+                }
+                """));
+        assertEquals(0L, c.stats.getOrDefault("filesFailed", 0L));
+        assertTrue(c.graph.hasNode("p.U.target()"));
+        assertEquals(4, java.util.stream.StreamSupport.stream(c.graph.nodes().spliterator(), false).filter(n -> n.id.equals("p.U.target()")).findFirst().get().line);
+    }
+
     @Test void syntaxErrorDoesNotStop() throws Exception {
         ExtractionContext c = run(Map.of(M + "Bad.java", "package p; class Bad { void f( { }", M + "Good.java", "package p; class Good { }"));
         assertEquals(1L, c.stats.get("filesFailed"));

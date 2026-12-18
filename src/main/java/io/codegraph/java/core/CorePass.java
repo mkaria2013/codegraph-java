@@ -104,11 +104,19 @@ public final class CorePass implements Pass {
         }
     }
 
+    private static final java.util.regex.Pattern UNNAMED = java.util.regex.Pattern.compile("(?<![\\w$])_(?![\\w$])");
+
     private static Parsed parse(JavaParser parser, SourceScanner.Found f) {
         try {
             String text = new String(Files.readAllBytes(f.path()), StandardCharsets.UTF_8);
             ParseResult<CompilationUnit> r = parser.parse(text);
             if (r.isSuccessful() && r.getResult().isPresent()) return new Parsed(f, r.getResult().get(), text, null);
+            // Java 22 permits "_" as an unnamed variable or lambda parameter. This parser does not read it.
+            // Retry with "$" in its place: one character for one character, so lines and columns do not change.
+            if (UNNAMED.matcher(text).find()) {
+                ParseResult<CompilationUnit> r2 = parser.parse(UNNAMED.matcher(text).replaceAll("\\$"));
+                if (r2.isSuccessful() && r2.getResult().isPresent()) return new Parsed(f, r2.getResult().get(), text, null);
+            }
             String where = r.getProblems().isEmpty() ? "" : r.getProblems().get(0).getLocation().flatMap(l -> l.getBegin().getRange()).map(x -> " at line " + x.begin.line).orElse("");
             return new Parsed(f, null, null, "syntax error" + where);
         } catch (Throwable e) {
