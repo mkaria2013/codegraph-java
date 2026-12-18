@@ -134,6 +134,14 @@ final class Mappings {
         return new Mapping(p == null ? "" : path(p, ctx, "value"), verbs, why);
     }
 
+    /** JAX-RS sub-resource locator: a method with {@code @Path} and no verb annotation. Null for other methods. */
+    Mapping jaxLocator(MethodDeclaration m, TypeDeclaration<?> ctx) {
+        AnnotationExpr p = find(m, "Path");
+        if (p == null) return null;
+        for (AnnotationExpr a : m.getAnnotations()) if (JAX_VERBS.contains(simple(a))) return null;
+        return new Mapping(path(p, ctx, "value"), Set.of(), why);
+    }
+
     Mapping jaxClass(TypeDeclaration<?> t) {
         AnnotationExpr p = find(t, "Path");
         return p == null ? null : new Mapping(path(p, t, "value"), Set.of(), why);

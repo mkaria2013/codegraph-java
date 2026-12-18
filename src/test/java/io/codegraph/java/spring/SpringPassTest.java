@@ -24,6 +24,41 @@ class SpringPassTest {
 
     // ---------------------------------------------------------------- layers
 
+    @Test void jaxSubResourceLocators() {
+        TestProject p = run("src/main/java/a/R.java", """
+            package a;
+            @Path("/admin") class Root {
+                @Path("realms/{realm}") RealmResource realm() { return new RealmResource(); }
+                @Path("any") Object dynamic() { return new Other(); }
+                @Path("mixed") Object mixed(boolean b) { if (b) return new Other(); return new Lonely(); }
+                @GET @Path("info") String info() { return ""; }
+            }
+            class RealmResource {
+                @Path("users") UsersResource users() { return new UsersResource(); }
+                @Path("groups") Groups groups() { return null; }
+                @GET String get() { return ""; }
+            }
+            class UsersResource {
+                @GET @Path("{id}") String one() { return ""; }
+                @POST String create() { return ""; }
+                String helper() { return ""; }
+            }
+            interface Groups { @GET @Path("count") String count(); }
+            class GroupsImpl implements Groups { public String count() { return ""; } }
+            class Other { @GET @Path("x") String x() { return ""; } }
+            class Lonely { @GET @Path("y") String y() { return ""; } }
+            """);
+        assertEquals("/admin/info", p.byId("a.Root.info()").route);
+        assertEquals("/admin/realms/{realm}", p.byId("a.RealmResource.get()").route);
+        assertEquals("/admin/realms/{realm}/users/{id}", p.byId("a.UsersResource.one()").route);
+        assertEquals("/admin/realms/{realm}/users", p.byId("a.UsersResource.create()").route);
+        assertNull(p.byId("a.UsersResource.helper()").route);
+        assertEquals("/admin/realms/{realm}/groups/count", p.byId("a.GroupsImpl.count()").route);
+        assertEquals("/admin/any/x", p.byId("a.Other.x()").route);
+        assertNull(p.byId("a.Lonely.y()").route);
+        assertEquals("Api", p.byId("a.UsersResource").layer);
+    }
+
     @Test void micronautRoutes() {
         TestProject p = run("src/main/java/a/M.java", """
             package a;

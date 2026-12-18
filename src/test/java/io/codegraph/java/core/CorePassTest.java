@@ -174,6 +174,27 @@ class CorePassTest extends CoreTestBase {
         assertEquals(4, java.util.stream.StreamSupport.stream(c.graph.nodes().spliterator(), false).filter(n -> n.id.equals("p.U.target()")).findFirst().get().line);
     }
 
+    @Test void java21RecordPatternWithVar() throws Exception {
+        ExtractionContext c = run(Map.of(M + "R.java", """
+                package p;
+                class R {
+                    record And(Object left, Object right) { }
+                    record Not(Object inner) { }
+                    void target() { }
+                    void f(Object s) {
+                        switch (s) {
+                            case And(var left, var right) -> target();
+                            case Not(var inner) -> { target(); }
+                            default -> { }
+                        }
+                    }
+                }
+                """));
+        assertEquals(0L, c.stats.getOrDefault("filesFailed", 0L));
+        assertTrue(c.graph.hasNode("p.R.target()"));
+        assertTrue(c.graph.hasNode("p.R.f(java.lang.Object)"));
+    }
+
     @Test void syntaxErrorDoesNotStop() throws Exception {
         ExtractionContext c = run(Map.of(M + "Bad.java", "package p; class Bad { void f( { }", M + "Good.java", "package p; class Good { }"));
         assertEquals(1L, c.stats.get("filesFailed"));

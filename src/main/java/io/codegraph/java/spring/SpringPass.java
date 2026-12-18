@@ -80,10 +80,11 @@ public final class SpringPass implements Pass {
         this.maps = new Mappings(eval);
         decisions.clear();
         routes.clear();
-        for (String k : List.of("routes", "routesUnresolved", "routesInherited", "routesAmbiguousInherit")) c.stats.putIfAbsent(k, 0L);
+        for (String k : List.of("routes", "routesUnresolved", "routesInherited", "routesAmbiguousInherit", "routesSubResource")) c.stats.putIfAbsent(k, 0L);
 
         for (TypeDeclaration<?> t : idx.types) applyType(t);
         for (TypeDeclaration<?> t : idx.types) applyRoutes(t);
+        applySubResources();
         new HttpLinker(c, idx, eval, maps, routes).run();
 
         Map<String, Long> layers = new TreeMap<>();
@@ -311,6 +312,142 @@ public final class SpringPass implements Pass {
             routes.add(new HttpLinker.RouteEntry(path, mm.verbs(), node.id));
             ctx.count("routes", 1);
             if (inherited) ctx.count("routesInherited", 1);
+        }
+    }
+
+    // ---------------------------------------------------------------- JAX-RS sub-resources
+
+    private static final int MAX_LOCATOR_DEPTH = 8;
+    private static final int MAX_PREFIXES = 12;
+
+    /** Path of a JAX-RS root resource: class level @Path on the type or on a project super type. Null when none. */
+    private String jaxRootPath(TypeDeclaration<?> t) {
+        Mappings.Mapping m = maps.jaxClass(t);
+        if (m == null) for (TypeDeclaration<?> x : idx.allSupers(t)) { m = maps.jaxClass(x); if (m != null) break; }
+        return m == null || !m.resolved() ? null : Mappings.normalize(m.path());
+    }
+
+    /**
+     * Type that a locator method gives. The declared return type when it is a project type. For another declared
+     * type (Object, for example): the type of {@code return new T(...)} when each return statement creates the same
+     * project type. Null in all other cases.
+     */
+    private TypeDeclaration<?> locatorTarget(MethodDeclaration m, TypeDeclaration<?> owner) {
+        if (m.getType().isClassOrInterfaceType()) {
+            TypeDeclaration<?> declared = idx.resolve(m.getType().asClassOrInterfaceType().getNameWithScope(), owner);
+            if (declared != null) return declared;
+        }
+        TypeDeclaration<?> found = null;
+        for (com.github.javaparser.ast.stmt.ReturnStmt r : m.findAll(com.github.javaparser.ast.stmt.ReturnStmt.class)) {
+            if (r.getExpression().isEmpty() || !(r.getExpression().get() instanceof com.github.javaparser.ast.expr.ObjectCreationExpr oc)) return null;
+            if (oc.getAnonymousClassBody().isPresent()) return null;
+            TypeDeclaration<?> x = idx.resolve(oc.getType().getNameWithScope(), owner);
+            if (x == null || (found != null && found != x)) return null;
+            found = x;
+        }
+        return found;
+    }
+
+    /**
+     * JAX-RS sub-resources. A locator is a method with @Path and no verb. The type it gives has no class level @Path;
+     * its verb methods get the path of the locator chain in front of their own path.
+     * A type that more than one chain gives gets the shortest path as its route, and each path is known to the HTTP linker.
+     */
+    private void applySubResources() {
+        Map<TypeDeclaration<?>, Set<String>> prefixes = new IdentityHashMap<>();
+        List<TypeDeclaration<?>> order = new ArrayList<>();
+        java.util.ArrayDeque<Object[]> queue = new java.util.ArrayDeque<>();
+        for (TypeDeclaration<?> t : idx.types) {
+            if (idx.isTestFile(t)) continue;
+            String root = jaxRootPath(t);
+            if (root != null) queue.add(new Object[] {t, root, 0});
+        }
+        Map<TypeDeclaration<?>, List<TypeDeclaration<?>>> implementers = null;
+        while (!queue.isEmpty()) {
+            Object[] item = queue.poll();
+            TypeDeclaration<?> t = (TypeDeclaration<?>) item[0];
+            String prefix = (String) item[1];
+            int depth = (Integer) item[2];
+            if (depth >= MAX_LOCATOR_DEPTH) continue;
+            List<TypeDeclaration<?>> holders = new ArrayList<>();
+            holders.add(t);
+            holders.addAll(idx.allSupers(t));
+            for (TypeDeclaration<?> holder : holders) {
+                for (BodyDeclaration<?> member : holder.getMembers()) {
+                    if (!(member instanceof MethodDeclaration m) || m.isStatic()) continue;
+                    Mappings.Mapping loc = maps.jaxLocator(m, holder);
+                    if (loc == null) continue;
+                    if (!loc.resolved()) { ctx.count("routesLocatorUnresolved", 1); continue; }
+                    TypeDeclaration<?> target = locatorTarget(m, holder);
+                    if (target == null) { ctx.count("routesLocatorUnknownType", 1); continue; }
+                    if (idx.isTestFile(target)) continue;
+                    String next = Mappings.join(prefix, loc.path());
+                    List<TypeDeclaration<?>> targets = new ArrayList<>();
+                    targets.add(target);
+                    if (TypeIndex.isInterface(target)) {
+                        if (implementers == null) implementers = implementers();
+                        targets.addAll(implementers.getOrDefault(target, List.of()));
+                    }
+                    for (TypeDeclaration<?> x : targets) {
+                        Set<String> known = prefixes.get(x);
+                        if (known == null) { known = new java.util.TreeSet<>(); prefixes.put(x, known); order.add(x); }
+                        if (known.size() >= MAX_PREFIXES || !known.add(next)) continue;
+                        queue.add(new Object[] {x, next, depth + 1});
+                    }
+                }
+            }
+        }
+        for (TypeDeclaration<?> t : order) {
+            if (!(t instanceof ClassOrInterfaceDeclaration c) || c.isInterface()) continue;
+            List<String> list = new ArrayList<>(prefixes.get(t));
+            list.sort(java.util.Comparator.<String>comparingInt(String::length).thenComparing(java.util.Comparator.naturalOrder()));
+            subResourceRoutes(t, list);
+        }
+    }
+
+    /** Concrete project classes for each project interface they implement, directly or through a super type. */
+    private Map<TypeDeclaration<?>, List<TypeDeclaration<?>>> implementers() {
+        Map<TypeDeclaration<?>, List<TypeDeclaration<?>>> out = new IdentityHashMap<>();
+        for (TypeDeclaration<?> t : idx.types) {
+            if (!(t instanceof ClassOrInterfaceDeclaration c) || c.isInterface() || idx.isTestFile(t)) continue;
+            for (TypeDeclaration<?> s : idx.allSupers(t)) {
+                if (TypeIndex.isInterface(s)) out.computeIfAbsent(s, k -> new ArrayList<>()).add(t);
+            }
+        }
+        return out;
+    }
+
+    private void subResourceRoutes(TypeDeclaration<?> t, List<String> prefixList) {
+        List<TypeDeclaration<?>> chain = new ArrayList<>();
+        chain.add(t);
+        chain.addAll(idx.allSupers(t));
+        boolean any = false;
+        for (BodyDeclaration<?> member : t.getMembers()) {
+            if (!(member instanceof MethodDeclaration m) || m.isStatic() || m.isPrivate()) continue;
+            Mappings.Mapping mm = maps.jaxMethod(m, t);
+            if (mm == null) mm = inheritedMapping(t, m, true, chain);
+            if (mm == null) continue;
+            GraphNode node = ctx.nodeOf(m);
+            if (node == null || node.route != null) continue;
+            if (!mm.resolved()) { ctx.count("routesUnresolved", 1); continue; }
+            node.route = Mappings.join(prefixList.get(0), mm.path());
+            for (String p : prefixList) routes.add(new HttpLinker.RouteEntry(Mappings.join(p, mm.path()), mm.verbs(), node.id));
+            ctx.count("routes", 1);
+            ctx.count("routesSubResource", 1);
+            if (prefixList.size() > 1) ctx.count("routesSubResourceMultiPath", 1);
+            any = true;
+        }
+        if (!any) return;
+        Decision d = decisions.get(t);
+        if (d != null && (d.layer().equals("Controller") || d.layer().equals("Api") || d.layer().equals("Test"))) return;
+        Decision api = new Decision("Api", Source.ANNOTATION);
+        decisions.put(t, api);
+        GraphNode node = ctx.nodeOf(t);
+        if (node != null) { node.layer = "Api"; node.role = "Controller"; }
+        for (BodyDeclaration<?> m : t.getMembers()) {
+            if (m instanceof MethodDeclaration md) setLayer(md, api);
+            else if (m instanceof ConstructorDeclaration cd) setLayer(cd, api);
+            else if (m instanceof FieldDeclaration fd) { for (VariableDeclarator v : fd.getVariables()) setLayer(v, api); }
         }
     }
 
