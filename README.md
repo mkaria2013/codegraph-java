@@ -87,6 +87,7 @@ java -jar codegraph-java.jar <projectRoot> [options]
   --url-file FILE    file with the upload URL (or env CODEGRAPH_UPLOAD_URL)
   --classpath LIST   jar files, separated by ';' (better symbol resolution)
   --no-git           do not read git commits
+  --no-tests         do not read test sources (smaller graph; test coverage is then not shown)
   --max-commits N    number of commits to read (default 300)
   --verbose          more output
 ```
@@ -109,7 +110,7 @@ verifies each one against the source text with an independent script.
 - The flagged database links on Fineract and ThingsBoard use table names held in constants, or inherited tables. The
   check script cannot follow those. Seven of the fifteen were checked by hand and all seven were correct.
 - Every tool answer was equal to a full reference walk of the graph (40 of 40 questions per project; 36 of 36 on petclinic).
-- 13 of the 7,008 ThingsBoard files did not parse. The other projects had no parse failure.
+- No file failed to parse in any of the four projects.
 
 Token saving for "who calls X", on 20 random service and repository methods with 2 to 30 callers per project. The
 ratio is the tokens an agent reads with a text search (the first 400 lines of each file that contains the name)
