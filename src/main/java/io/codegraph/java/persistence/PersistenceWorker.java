@@ -80,13 +80,14 @@ final class PersistenceWorker {
         model = new EntityModel(lookup);
         model.collect(ctx, ctx.options == null ? null : ctx.options.root);
         sql = SqlFileCatalog.scan(ctx.options == null ? null : ctx.options.root);
-        for (String key : new String[] {"tables", "procedures", "repositories", "queriesParsed", "queriesFailed", "sqlDynamic", "closedNodes"}) ctx.stats.putIfAbsent(key, 0L);
+        for (String key : new String[] {"tables", "procedures", "repositories", "queriesParsed", "queriesFailed", "sqlDynamic", "closedNodes", "mybatisStatements"}) ctx.stats.putIfAbsent(key, 0L);
         entityTables();
         relations();
         sqlTables();
         sqlProcedures();
         collectNamed();
         repositories();
+        myBatis();
         externalCalls();
         if (model.tablesUnreadable > 0) ctx.count("tablesUnreadable", model.tablesUnreadable);
     }
@@ -432,6 +433,64 @@ final class PersistenceWorker {
                     boolean hasId = !(simple.equals("JpaSpecificationExecutor") || simple.equals("QueryByExampleExecutor") || simple.equals("QuerydslPredicateExecutor"));
                     if (hasId && args.size() >= 2 && st.idType == null) st.idType = args.get(1);
                 }
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------- MyBatis
+
+    private static final Set<String> MYBATIS_SQL = Set.of("Select", "Insert", "Update", "Delete");
+
+    /** A mapper type and its methods are data access: layer Repository, unless a more specific layer is already set. */
+    private void mapperLayer(com.github.javaparser.ast.Node decl) {
+        io.codegraph.java.model.GraphNode n = ctx.nodeOf(decl);
+        if (n != null && (n.layer == null || n.layer.equals("Other"))) n.layer = "Repository";
+    }
+
+    /**
+     * MyBatis: SQL in the annotations @Select, @Insert, @Update, @Delete of a mapper interface, and SQL in mapper XML
+     * files (namespace = mapper interface, id = method name). The method gets reads, writes and executes edges.
+     */
+    private void myBatis() {
+        for (io.codegraph.java.pipeline.SourceUnit u : ctx.units) {
+            for (ClassOrInterfaceDeclaration t : u.cu().findAll(ClassOrInterfaceDeclaration.class)) {
+                if (!t.isInterface()) continue;
+                boolean mapper = Lookup.annotation(t, "Mapper") != null;
+                for (MethodDeclaration m : t.getMethods()) {
+                    for (AnnotationExpr a : m.getAnnotations()) {
+                        if (!MYBATIS_SQL.contains(a.getName().getIdentifier())) continue;
+                        Expression v = Lookup.attribute(a, "value");
+                        if (v == null) continue;
+                        StringBuilder text = new StringBuilder();
+                        if (v instanceof com.github.javaparser.ast.expr.ArrayInitializerExpr arr) {
+                            for (Expression x : arr.getValues()) text.append(lookup.evalString(x, a)).append(' ');
+                        } else {
+                            text.append(lookup.evalString(v, a));
+                        }
+                        String id = ctx.idOf(m);
+                        if (id == null) continue;
+                        mapper = true;
+                        ctx.count("mybatisStatements", 1);
+                        applySql(id, MyBatisXml.sqlText(text.toString(), null));
+                        mapperLayer(m);
+                    }
+                }
+                if (mapper) {
+                    mapperLayer(t);
+                    for (MethodDeclaration m : t.getMethods()) mapperLayer(m);
+                }
+            }
+        }
+        for (MyBatisXml.Statement st : MyBatisXml.scan(ctx.options == null ? null : ctx.options.root)) {
+            com.github.javaparser.ast.body.TypeDeclaration<?> type = ctx.typesByFqn.get(st.namespace());
+            if (type == null) { ctx.count("mybatisNoMapperType", 1); continue; }
+            mapperLayer(type);
+            for (MethodDeclaration m : type.getMethodsByName(st.id())) {
+                String id = ctx.idOf(m);
+                if (id == null) continue;
+                ctx.count("mybatisStatements", 1);
+                applySql(id, st.sql());
+                mapperLayer(m);
             }
         }
     }
