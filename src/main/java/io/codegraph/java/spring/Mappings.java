@@ -97,6 +97,28 @@ final class Mappings {
         return null;
     }
 
+    private static final Map<String, String> MICRONAUT_VERB = Map.of(
+        "Get", "GET", "Post", "POST", "Put", "PUT", "Delete", "DELETE", "Patch", "PATCH", "Head", "HEAD", "Options", "OPTIONS");
+
+    /** Micronaut method mapping (@Get, @Post ... with value or uri), or null when the method has none. */
+    Mapping micronautMethod(MethodDeclaration m, TypeDeclaration<?> ctx) {
+        for (AnnotationExpr a : m.getAnnotations()) {
+            String verb = MICRONAUT_VERB.get(simple(a));
+            if (verb == null) continue;
+            Set<String> verbs = new LinkedHashSet<>();
+            verbs.add(verb);
+            String p = attr(a, "value") != null ? path(a, ctx, "value") : path(a, ctx, "uri");
+            return new Mapping(p, verbs, why);
+        }
+        return null;
+    }
+
+    /** Micronaut class path: the value of {@code @Controller("/path")}. Null when the class has no @Controller. */
+    Mapping micronautClass(TypeDeclaration<?> t) {
+        AnnotationExpr a = find(t, "Controller");
+        return a == null ? null : new Mapping(path(a, t, "value"), Set.of(), why);
+    }
+
     /** Class level {@code @RequestMapping}, or null. */
     Mapping springClass(TypeDeclaration<?> t) {
         AnnotationExpr a = find(t, "RequestMapping");

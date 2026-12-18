@@ -274,12 +274,22 @@ public final class SpringPass implements Pass {
             Mappings.Mapping m = jax ? maps.jaxClass(x) : maps.springClass(x);
             if (m != null) { classMap = m; classMapOwner = x; break; }
         }
+        // Micronaut: methods have @Get, @Post ... and the class path is the value of @Controller. In Spring that value
+        // is a bean name, so it is a path only when the class has a Micronaut method mapping.
+        boolean micronaut = false;
+        if (!jax) {
+            for (BodyDeclaration<?> member : t.getMembers()) {
+                if (member instanceof MethodDeclaration m && maps.springMethod(m, t) == null && maps.micronautMethod(m, t) != null) { micronaut = true; break; }
+            }
+            if (micronaut && classMap == null) classMap = maps.micronautClass(t);
+        }
         boolean classUnresolved = classMap != null && !classMap.resolved();
         String classPath = classMap == null || classUnresolved ? "" : classMap.path();
 
         for (BodyDeclaration<?> member : t.getMembers()) {
             if (!(member instanceof MethodDeclaration m) || m.isStatic() || m.isPrivate()) continue;
             Mappings.Mapping mm = jax ? maps.jaxMethod(m, t) : maps.springMethod(m, t);
+            if (mm == null && micronaut) mm = maps.micronautMethod(m, t);
             boolean inherited = false;
             if (mm == null) {
                 mm = inheritedMapping(t, m, jax, chain);

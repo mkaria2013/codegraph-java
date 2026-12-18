@@ -24,6 +24,26 @@ class SpringPassTest {
 
     // ---------------------------------------------------------------- layers
 
+    @Test void micronautRoutes() {
+        TestProject p = run("src/main/java/a/M.java", """
+            package a;
+            @Controller("/pets") class PetController {
+                @Get("/{id}") String one() { return ""; }
+                @Post String add() { return ""; }
+                @Put(uri = "/{id}/name") String rename() { return ""; }
+                String helper() { return ""; }
+            }
+            @Controller("beanName") class SpringMvc {
+                @GetMapping("/home") String home() { return ""; }
+            }
+            """);
+        assertEquals("/pets/{id}", p.byId("a.PetController.one()").route);
+        assertEquals("/pets", p.byId("a.PetController.add()").route);
+        assertEquals("/pets/{id}/name", p.byId("a.PetController.rename()").route);
+        assertNull(p.byId("a.PetController.helper()").route);
+        assertEquals("/home", p.byId("a.SpringMvc.home()").route);
+    }
+
     @Test void stereotypeLayers() {
         TestProject p = run("src/main/java/a/All.java", """
             package a;
