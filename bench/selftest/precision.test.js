@@ -1,0 +1,32 @@
+'use strict';
+/** Self test for precision.js. Run: node bench/selftest/precision.test.js. The good graph must pass. Each wrong fact must be found. */
+const fs = require('fs');
+const assert = require('assert');
+const { precision } = require('../precision');
+const root = `${__dirname}/project`;
+const J = (f) => JSON.parse(fs.readFileSync(`${__dirname}/${f}`, 'utf8'));
+const good = precision(J('good-graph.json'), root);
+assert.strictEqual(good.ok, true, 'good graph must pass: ' + JSON.stringify(good));
+assert.strictEqual(good.calls.checked, 1); assert.strictEqual(good.readsWrites.pass, 1); assert.strictEqual(good.routes.pass, 1);
+const bad = precision(J('bad-graph.json'), root);
+assert.strictEqual(bad.ok, false);
+assert.strictEqual(bad.calls.fail, 1, 'wrong call edge: ' + JSON.stringify(bad.calls));
+assert.strictEqual(bad.routes.fail, 1, 'wrong route');
+assert.strictEqual(bad.readsWrites.fail, 1, 'wrong writes edge');
+assert.strictEqual(bad.nodes.fail, 1, 'wrong node');
+// Cases a (path join, constant query), b (route constant), c (closed generic node, join table node): one true and one false each.
+const cg = precision(J('cases-good-graph.json'), root);
+assert.strictEqual(cg.ok, true, 'cases good graph must pass: ' + JSON.stringify(cg));
+assert.strictEqual(cg.readsWrites.pathJoin, 2, 'two path join passes (literal and constant query)');
+assert.strictEqual(cg.readsWrites.weak, 0);
+assert.strictEqual(cg.routes.viaConstant, 1, 'route through a constant');
+assert.strictEqual(cg.nodesClosedGeneric.pass, 1);
+assert.strictEqual(cg.nodesJoinTable.pass, 1);
+const cb = precision(J('cases-bad-graph.json'), root);
+assert.strictEqual(cb.readsWrites.fail, 1, 'false path join: ' + JSON.stringify(cb.readsWrites));
+assert.strictEqual(cb.readsWrites.pathJoin, 0);
+assert.strictEqual(cb.routes.fail, 1, 'false constant route');
+assert.strictEqual(cb.routes.viaConstant, 0);
+assert.strictEqual(cb.nodesClosedGeneric.fail, 1, 'closed generic node on a wrong line');
+assert.strictEqual(cb.nodesJoinTable.fail, 1, 'join table node that no @JoinTable declares');
+console.log('precision self test OK: good graph passes; 1 wrong call, 1 wrong route, 1 wrong write edge, 1 wrong node are found. Path join, constant route, closed generic and join table: true cases pass, false cases fail.');

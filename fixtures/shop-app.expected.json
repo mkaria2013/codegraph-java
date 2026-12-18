@@ -1,0 +1,4692 @@
+{
+ "nodes": [
+  {
+   "id": "com.acme.shop.common.BaseEntity",
+   "kind": "Type",
+   "name": "BaseEntity",
+   "cls": "com.acme.shop.common.BaseEntity",
+   "ns": "com.acme.shop.common",
+   "file": "src/main/java/com/acme/shop/common/BaseEntity.java",
+   "line": 8,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.common.BaseEntity.id",
+   "kind": "Field",
+   "name": "id",
+   "cls": "com.acme.shop.common.BaseEntity",
+   "ns": "com.acme.shop.common",
+   "file": "src/main/java/com/acme/shop/common/BaseEntity.java",
+   "line": 11,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.common.BaseEntity.getId()",
+   "kind": "Method",
+   "name": "getId",
+   "cls": "com.acme.shop.common.BaseEntity",
+   "ns": "com.acme.shop.common",
+   "file": "src/main/java/com/acme/shop/common/BaseEntity.java",
+   "line": 13,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.common.Address",
+   "kind": "Type",
+   "name": "Address",
+   "cls": "com.acme.shop.common.Address",
+   "ns": "com.acme.shop.common",
+   "file": "src/main/java/com/acme/shop/common/Address.java",
+   "line": 6,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.common.Address.city",
+   "kind": "Field",
+   "name": "city",
+   "cls": "com.acme.shop.common.Address",
+   "ns": "com.acme.shop.common",
+   "file": "src/main/java/com/acme/shop/common/Address.java",
+   "line": 8,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.common.Address.getCity()",
+   "kind": "Method",
+   "name": "getCity",
+   "cls": "com.acme.shop.common.Address",
+   "ns": "com.acme.shop.common",
+   "file": "src/main/java/com/acme/shop/common/Address.java",
+   "line": 10,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.common.ApiPaths",
+   "kind": "Type",
+   "name": "ApiPaths",
+   "cls": "com.acme.shop.common.ApiPaths",
+   "ns": "com.acme.shop.common",
+   "file": "src/main/java/com/acme/shop/common/ApiPaths.java",
+   "line": 3,
+   "layer": "Other",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.common.ApiPaths.RECENT",
+   "kind": "Constant",
+   "name": "RECENT",
+   "cls": "com.acme.shop.common.ApiPaths",
+   "ns": "com.acme.shop.common",
+   "file": "src/main/java/com/acme/shop/common/ApiPaths.java",
+   "line": 4,
+   "layer": "Other",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.common.ApiPaths..ctor()",
+   "kind": "Method",
+   "name": ".ctor",
+   "cls": "com.acme.shop.common.ApiPaths",
+   "ns": "com.acme.shop.common",
+   "file": "src/main/java/com/acme/shop/common/ApiPaths.java",
+   "line": 6,
+   "layer": "Other",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.common.AbstractCrudService",
+   "kind": "Type",
+   "name": "AbstractCrudService",
+   "cls": "com.acme.shop.common.AbstractCrudService",
+   "ns": "com.acme.shop.common",
+   "file": "src/main/java/com/acme/shop/common/AbstractCrudService.java",
+   "line": 5,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.common.AbstractCrudService.repository()",
+   "kind": "Method",
+   "name": "repository",
+   "cls": "com.acme.shop.common.AbstractCrudService",
+   "ns": "com.acme.shop.common",
+   "file": "src/main/java/com/acme/shop/common/AbstractCrudService.java",
+   "line": 6,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.common.AbstractCrudService.label()",
+   "kind": "Method",
+   "name": "label",
+   "cls": "com.acme.shop.common.AbstractCrudService",
+   "ns": "com.acme.shop.common",
+   "file": "src/main/java/com/acme/shop/common/AbstractCrudService.java",
+   "line": 8,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.common.AbstractCrudService.require(java.lang.Long)",
+   "kind": "Method",
+   "name": "require",
+   "cls": "com.acme.shop.common.AbstractCrudService",
+   "ns": "com.acme.shop.common",
+   "file": "src/main/java/com/acme/shop/common/AbstractCrudService.java",
+   "line": 10,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.util.Strings",
+   "kind": "Type",
+   "name": "Strings",
+   "cls": "com.acme.shop.util.Strings",
+   "ns": "com.acme.shop.util",
+   "file": "src/main/java/com/acme/shop/util/Strings.java",
+   "line": 6,
+   "layer": "Other",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.util.Strings..ctor()",
+   "kind": "Method",
+   "name": ".ctor",
+   "cls": "com.acme.shop.util.Strings",
+   "ns": "com.acme.shop.util",
+   "file": "src/main/java/com/acme/shop/util/Strings.java",
+   "line": 7,
+   "layer": "Other",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.util.Strings.join(java.lang.String,java.lang.String[])",
+   "kind": "Method",
+   "name": "join",
+   "cls": "com.acme.shop.util.Strings",
+   "ns": "com.acme.shop.util",
+   "file": "src/main/java/com/acme/shop/util/Strings.java",
+   "line": 10,
+   "layer": "Other",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.util.Strings.blank(int)",
+   "kind": "Method",
+   "name": "blank",
+   "cls": "com.acme.shop.util.Strings",
+   "ns": "com.acme.shop.util",
+   "file": "src/main/java/com/acme/shop/util/Strings.java",
+   "line": 14,
+   "layer": "Other",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.util.Fmt",
+   "kind": "Type",
+   "name": "Fmt",
+   "cls": "com.acme.shop.util.Fmt",
+   "ns": "com.acme.shop.util",
+   "file": "src/main/java/com/acme/shop/util/Fmt.java",
+   "line": 6,
+   "layer": "Other",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.util.Fmt..ctor()",
+   "kind": "Method",
+   "name": ".ctor",
+   "cls": "com.acme.shop.util.Fmt",
+   "ns": "com.acme.shop.util",
+   "file": "src/main/java/com/acme/shop/util/Fmt.java",
+   "line": 7,
+   "layer": "Other",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.util.Fmt.of(com.acme.shop.order.Order)",
+   "kind": "Method",
+   "name": "of",
+   "cls": "com.acme.shop.util.Fmt",
+   "ns": "com.acme.shop.util",
+   "file": "src/main/java/com/acme/shop/util/Fmt.java",
+   "line": 10,
+   "layer": "Other",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.util.Fmt.of(com.acme.shop.customer.Customer)",
+   "kind": "Method",
+   "name": "of",
+   "cls": "com.acme.shop.util.Fmt",
+   "ns": "com.acme.shop.util",
+   "file": "src/main/java/com/acme/shop/util/Fmt.java",
+   "line": 14,
+   "layer": "Other",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.util.Fmt.of(int)",
+   "kind": "Method",
+   "name": "of",
+   "cls": "com.acme.shop.util.Fmt",
+   "ns": "com.acme.shop.util",
+   "file": "src/main/java/com/acme/shop/util/Fmt.java",
+   "line": 18,
+   "layer": "Other",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderStatus",
+   "kind": "Enum",
+   "name": "OrderStatus",
+   "cls": "com.acme.shop.order.OrderStatus",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderStatus.java",
+   "line": 3,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderStatus.OPEN",
+   "kind": "EnumMember",
+   "name": "OPEN",
+   "cls": "com.acme.shop.order.OrderStatus",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderStatus.java",
+   "line": 4,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderStatus.CLOSED",
+   "kind": "EnumMember",
+   "name": "CLOSED",
+   "cls": "com.acme.shop.order.OrderStatus",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderStatus.java",
+   "line": 5,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderStatus.terminal",
+   "kind": "Field",
+   "name": "terminal",
+   "cls": "com.acme.shop.order.OrderStatus",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderStatus.java",
+   "line": 7,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderStatus..ctor(boolean)",
+   "kind": "Method",
+   "name": ".ctor",
+   "cls": "com.acme.shop.order.OrderStatus",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderStatus.java",
+   "line": 9,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderStatus.isTerminal()",
+   "kind": "Method",
+   "name": "isTerminal",
+   "cls": "com.acme.shop.order.OrderStatus",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderStatus.java",
+   "line": 13,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.Order",
+   "kind": "Type",
+   "name": "Order",
+   "cls": "com.acme.shop.order.Order",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/Order.java",
+   "line": 20,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.Order.status",
+   "kind": "Field",
+   "name": "status",
+   "cls": "com.acme.shop.order.Order",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/Order.java",
+   "line": 22,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.Order.customer",
+   "kind": "Field",
+   "name": "customer",
+   "cls": "com.acme.shop.order.Order",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/Order.java",
+   "line": 26,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.Order.lines",
+   "kind": "Field",
+   "name": "lines",
+   "cls": "com.acme.shop.order.Order",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/Order.java",
+   "line": 29,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.Order.shipTo",
+   "kind": "Field",
+   "name": "shipTo",
+   "cls": "com.acme.shop.order.Order",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/Order.java",
+   "line": 32,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.Order.getStatus()",
+   "kind": "Method",
+   "name": "getStatus",
+   "cls": "com.acme.shop.order.Order",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/Order.java",
+   "line": 34,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.Order.setStatus(com.acme.shop.order.OrderStatus)",
+   "kind": "Method",
+   "name": "setStatus",
+   "cls": "com.acme.shop.order.Order",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/Order.java",
+   "line": 38,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.Order.getCustomer()",
+   "kind": "Method",
+   "name": "getCustomer",
+   "cls": "com.acme.shop.order.Order",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/Order.java",
+   "line": 42,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.Order.getLines()",
+   "kind": "Method",
+   "name": "getLines",
+   "cls": "com.acme.shop.order.Order",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/Order.java",
+   "line": 46,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderLine",
+   "kind": "Type",
+   "name": "OrderLine",
+   "cls": "com.acme.shop.order.OrderLine",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderLine.java",
+   "line": 11,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderLine.order",
+   "kind": "Field",
+   "name": "order",
+   "cls": "com.acme.shop.order.OrderLine",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderLine.java",
+   "line": 14,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderLine.product",
+   "kind": "Field",
+   "name": "product",
+   "cls": "com.acme.shop.order.OrderLine",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderLine.java",
+   "line": 18,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderLine.quantity",
+   "kind": "Field",
+   "name": "quantity",
+   "cls": "com.acme.shop.order.OrderLine",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderLine.java",
+   "line": 20,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderLine.price",
+   "kind": "Field",
+   "name": "price",
+   "cls": "com.acme.shop.order.OrderLine",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderLine.java",
+   "line": 22,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderLine.getPrice()",
+   "kind": "Method",
+   "name": "getPrice",
+   "cls": "com.acme.shop.order.OrderLine",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderLine.java",
+   "line": 24,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderSummary",
+   "kind": "Type",
+   "name": "OrderSummary",
+   "cls": "com.acme.shop.order.OrderSummary",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderSummary.java",
+   "line": 5,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderSummary.id",
+   "kind": "Property",
+   "name": "id",
+   "cls": "com.acme.shop.order.OrderSummary",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderSummary.java",
+   "line": 5,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderSummary.status",
+   "kind": "Property",
+   "name": "status",
+   "cls": "com.acme.shop.order.OrderSummary",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderSummary.java",
+   "line": 5,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderSummary.total",
+   "kind": "Property",
+   "name": "total",
+   "cls": "com.acme.shop.order.OrderSummary",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderSummary.java",
+   "line": 5,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderDto",
+   "kind": "Type",
+   "name": "OrderDto",
+   "cls": "com.acme.shop.order.OrderDto",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderDto.java",
+   "line": 7,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderDto.id",
+   "kind": "Field",
+   "name": "id",
+   "cls": "com.acme.shop.order.OrderDto",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderDto.java",
+   "line": 8,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderDto.status",
+   "kind": "Field",
+   "name": "status",
+   "cls": "com.acme.shop.order.OrderDto",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderDto.java",
+   "line": 9,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderDto.total",
+   "kind": "Field",
+   "name": "total",
+   "cls": "com.acme.shop.order.OrderDto",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderDto.java",
+   "line": 10,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderDto.of(com.acme.shop.order.Order)",
+   "kind": "Method",
+   "name": "of",
+   "cls": "com.acme.shop.order.OrderDto",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderDto.java",
+   "line": 12,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderNotifier",
+   "kind": "Type",
+   "name": "OrderNotifier",
+   "cls": "com.acme.shop.order.OrderNotifier",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderNotifier.java",
+   "line": 7,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderNotifier.notifyCreated(com.acme.shop.order.Order)",
+   "kind": "Method",
+   "name": "notifyCreated",
+   "cls": "com.acme.shop.order.OrderNotifier",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderNotifier.java",
+   "line": 8,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderRepository",
+   "kind": "Type",
+   "name": "OrderRepository",
+   "cls": "com.acme.shop.order.OrderRepository",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderRepository.java",
+   "line": 11,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderRepository.findByCustomerEmail(java.lang.String)",
+   "kind": "Method",
+   "name": "findByCustomerEmail",
+   "cls": "com.acme.shop.order.OrderRepository",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderRepository.java",
+   "line": 12,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderRepository.countByStatus(com.acme.shop.order.OrderStatus)",
+   "kind": "Method",
+   "name": "countByStatus",
+   "cls": "com.acme.shop.order.OrderRepository",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderRepository.java",
+   "line": 14,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderRepository.deleteByStatus(com.acme.shop.order.OrderStatus)",
+   "kind": "Method",
+   "name": "deleteByStatus",
+   "cls": "com.acme.shop.order.OrderRepository",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderRepository.java",
+   "line": 16,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderRepository.findOpen(com.acme.shop.order.OrderStatus)",
+   "kind": "Method",
+   "name": "findOpen",
+   "cls": "com.acme.shop.order.OrderRepository",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderRepository.java",
+   "line": 19,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderRepository.updateStatus(java.lang.Long,com.acme.shop.order.OrderStatus)",
+   "kind": "Method",
+   "name": "updateStatus",
+   "cls": "com.acme.shop.order.OrderRepository",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderRepository.java",
+   "line": 23,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderRepository.nativeByEmail(java.lang.String)",
+   "kind": "Method",
+   "name": "nativeByEmail",
+   "cls": "com.acme.shop.order.OrderRepository",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderRepository.java",
+   "line": 26,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderRepository.calcTotal(java.lang.Long)",
+   "kind": "Method",
+   "name": "calcTotal",
+   "cls": "com.acme.shop.order.OrderRepository",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderRepository.java",
+   "line": 29,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderService",
+   "kind": "Type",
+   "name": "OrderService",
+   "cls": "com.acme.shop.order.OrderService",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderService.java",
+   "line": 6,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderService.find(java.lang.Long)",
+   "kind": "Method",
+   "name": "find",
+   "cls": "com.acme.shop.order.OrderService",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderService.java",
+   "line": 8,
+   "route": null,
+   "role": null,
+   "summary": "Finds one order by id.",
+   "open": "OP-summary"
+  },
+  {
+   "id": "com.acme.shop.order.OrderService.find(java.lang.String)",
+   "kind": "Method",
+   "name": "find",
+   "cls": "com.acme.shop.order.OrderService",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderService.java",
+   "line": 10,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderService.create(com.acme.shop.order.Order)",
+   "kind": "Method",
+   "name": "create",
+   "cls": "com.acme.shop.order.OrderService",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderService.java",
+   "line": 12,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderService.remove(java.lang.Long)",
+   "kind": "Method",
+   "name": "remove",
+   "cls": "com.acme.shop.order.OrderService",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderService.java",
+   "line": 14,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderService.byEmail(java.lang.String)",
+   "kind": "Method",
+   "name": "byEmail",
+   "cls": "com.acme.shop.order.OrderService",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderService.java",
+   "line": 16,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderService.byEmailNative(java.lang.String)",
+   "kind": "Method",
+   "name": "byEmailNative",
+   "cls": "com.acme.shop.order.OrderService",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderService.java",
+   "line": 18,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderService.open()",
+   "kind": "Method",
+   "name": "open",
+   "cls": "com.acme.shop.order.OrderService",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderService.java",
+   "line": 20,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderService.countOpen()",
+   "kind": "Method",
+   "name": "countOpen",
+   "cls": "com.acme.shop.order.OrderService",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderService.java",
+   "line": 22,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderService.purge()",
+   "kind": "Method",
+   "name": "purge",
+   "cls": "com.acme.shop.order.OrderService",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderService.java",
+   "line": 24,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderService.recent()",
+   "kind": "Method",
+   "name": "recent",
+   "cls": "com.acme.shop.order.OrderService",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderService.java",
+   "line": 26,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderService.totalOf(java.lang.Long)",
+   "kind": "Method",
+   "name": "totalOf",
+   "cls": "com.acme.shop.order.OrderService",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderService.java",
+   "line": 28,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderService.close(java.lang.Long)",
+   "kind": "Method",
+   "name": "close",
+   "cls": "com.acme.shop.order.OrderService",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderService.java",
+   "line": 30,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderService.describe(com.acme.shop.order.Order)",
+   "kind": "Method",
+   "name": "describe",
+   "cls": "com.acme.shop.order.OrderService",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderService.java",
+   "line": 32,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderService.summaries()",
+   "kind": "Method",
+   "name": "summaries",
+   "cls": "com.acme.shop.order.OrderService",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderService.java",
+   "line": 34,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderService.broadcast()",
+   "kind": "Method",
+   "name": "broadcast",
+   "cls": "com.acme.shop.order.OrderService",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderService.java",
+   "line": 36,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl",
+   "kind": "Type",
+   "name": "OrderServiceImpl",
+   "cls": "com.acme.shop.order.OrderServiceImpl",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderServiceImpl.java",
+   "line": 15,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.orderRepository",
+   "kind": "Field",
+   "name": "orderRepository",
+   "cls": "com.acme.shop.order.OrderServiceImpl",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderServiceImpl.java",
+   "line": 16,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.customerService",
+   "kind": "Field",
+   "name": "customerService",
+   "cls": "com.acme.shop.order.OrderServiceImpl",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderServiceImpl.java",
+   "line": 17,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.notifier",
+   "kind": "Field",
+   "name": "notifier",
+   "cls": "com.acme.shop.order.OrderServiceImpl",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderServiceImpl.java",
+   "line": 20,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl..ctor(com.acme.shop.order.OrderRepository,com.acme.shop.customer.CustomerService)",
+   "kind": "Method",
+   "name": ".ctor",
+   "cls": "com.acme.shop.order.OrderServiceImpl",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderServiceImpl.java",
+   "line": 22,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.find(java.lang.Long)",
+   "kind": "Method",
+   "name": "find",
+   "cls": "com.acme.shop.order.OrderServiceImpl",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderServiceImpl.java",
+   "line": 28,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.find(java.lang.String)",
+   "kind": "Method",
+   "name": "find",
+   "cls": "com.acme.shop.order.OrderServiceImpl",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderServiceImpl.java",
+   "line": 33,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.create(com.acme.shop.order.Order)",
+   "kind": "Method",
+   "name": "create",
+   "cls": "com.acme.shop.order.OrderServiceImpl",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderServiceImpl.java",
+   "line": 38,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.remove(java.lang.Long)",
+   "kind": "Method",
+   "name": "remove",
+   "cls": "com.acme.shop.order.OrderServiceImpl",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderServiceImpl.java",
+   "line": 46,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.byEmail(java.lang.String)",
+   "kind": "Method",
+   "name": "byEmail",
+   "cls": "com.acme.shop.order.OrderServiceImpl",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderServiceImpl.java",
+   "line": 51,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.byEmailNative(java.lang.String)",
+   "kind": "Method",
+   "name": "byEmailNative",
+   "cls": "com.acme.shop.order.OrderServiceImpl",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderServiceImpl.java",
+   "line": 56,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.open()",
+   "kind": "Method",
+   "name": "open",
+   "cls": "com.acme.shop.order.OrderServiceImpl",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderServiceImpl.java",
+   "line": 61,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.countOpen()",
+   "kind": "Method",
+   "name": "countOpen",
+   "cls": "com.acme.shop.order.OrderServiceImpl",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderServiceImpl.java",
+   "line": 66,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.purge()",
+   "kind": "Method",
+   "name": "purge",
+   "cls": "com.acme.shop.order.OrderServiceImpl",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderServiceImpl.java",
+   "line": 71,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.recent()",
+   "kind": "Method",
+   "name": "recent",
+   "cls": "com.acme.shop.order.OrderServiceImpl",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderServiceImpl.java",
+   "line": 76,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.totalOf(java.lang.Long)",
+   "kind": "Method",
+   "name": "totalOf",
+   "cls": "com.acme.shop.order.OrderServiceImpl",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderServiceImpl.java",
+   "line": 82,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.close(java.lang.Long)",
+   "kind": "Method",
+   "name": "close",
+   "cls": "com.acme.shop.order.OrderServiceImpl",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderServiceImpl.java",
+   "line": 87,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.describe(com.acme.shop.order.Order)",
+   "kind": "Method",
+   "name": "describe",
+   "cls": "com.acme.shop.order.OrderServiceImpl",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderServiceImpl.java",
+   "line": 92,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.summaries()",
+   "kind": "Method",
+   "name": "summaries",
+   "cls": "com.acme.shop.order.OrderServiceImpl",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderServiceImpl.java",
+   "line": 107,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.broadcast()",
+   "kind": "Method",
+   "name": "broadcast",
+   "cls": "com.acme.shop.order.OrderServiceImpl",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderServiceImpl.java",
+   "line": 112,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.toSummary(com.acme.shop.order.Order)",
+   "kind": "Method",
+   "name": "toSummary",
+   "cls": "com.acme.shop.order.OrderServiceImpl",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderServiceImpl.java",
+   "line": 116,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.Totals",
+   "kind": "Type",
+   "name": "Totals",
+   "cls": "com.acme.shop.order.OrderServiceImpl.Totals",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderServiceImpl.java",
+   "line": 122,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.Totals.sum",
+   "kind": "Field",
+   "name": "sum",
+   "cls": "com.acme.shop.order.OrderServiceImpl.Totals",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderServiceImpl.java",
+   "line": 123,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.Totals.add(java.math.BigDecimal)",
+   "kind": "Method",
+   "name": "add",
+   "cls": "com.acme.shop.order.OrderServiceImpl.Totals",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderServiceImpl.java",
+   "line": 125,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.Totals.sum()",
+   "kind": "Method",
+   "name": "sum",
+   "cls": "com.acme.shop.order.OrderServiceImpl.Totals",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderServiceImpl.java",
+   "line": 129,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderController",
+   "kind": "Type",
+   "name": "OrderController",
+   "cls": "com.acme.shop.order.OrderController",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderController.java",
+   "line": 19,
+   "layer": "Api",
+   "route": null,
+   "role": "Controller"
+  },
+  {
+   "id": "com.acme.shop.order.OrderController.orderService",
+   "kind": "Field",
+   "name": "orderService",
+   "cls": "com.acme.shop.order.OrderController",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderController.java",
+   "line": 20,
+   "layer": "Api",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderController..ctor(com.acme.shop.order.OrderService)",
+   "kind": "Method",
+   "name": ".ctor",
+   "cls": "com.acme.shop.order.OrderController",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderController.java",
+   "line": 22,
+   "layer": "Api",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderController.get(java.lang.Long)",
+   "kind": "Method",
+   "name": "get",
+   "cls": "com.acme.shop.order.OrderController",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderController.java",
+   "line": 27,
+   "layer": "Api",
+   "route": "/api/orders/{id}",
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderController.getByRef(java.lang.String)",
+   "kind": "Method",
+   "name": "getByRef",
+   "cls": "com.acme.shop.order.OrderController",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderController.java",
+   "line": 32,
+   "layer": "Api",
+   "route": "/api/orders/by-ref/{ref}",
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderController.recent()",
+   "kind": "Method",
+   "name": "recent",
+   "cls": "com.acme.shop.order.OrderController",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderController.java",
+   "line": 37,
+   "layer": "Api",
+   "route": "/api/orders/recent",
+   "role": null,
+   "open": "OP-const-route"
+  },
+  {
+   "id": "com.acme.shop.order.OrderController.search(java.lang.String)",
+   "kind": "Method",
+   "name": "search",
+   "cls": "com.acme.shop.order.OrderController",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderController.java",
+   "line": 42,
+   "layer": "Api",
+   "route": "/api/orders/search",
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderController.total(java.lang.Long)",
+   "kind": "Method",
+   "name": "total",
+   "cls": "com.acme.shop.order.OrderController",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderController.java",
+   "line": 47,
+   "layer": "Api",
+   "route": "/api/orders/{id}/total",
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderController.create(com.acme.shop.order.Order)",
+   "kind": "Method",
+   "name": "create",
+   "cls": "com.acme.shop.order.OrderController",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderController.java",
+   "line": 52,
+   "layer": "Api",
+   "route": "/api/orders",
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderController.delete(java.lang.Long)",
+   "kind": "Method",
+   "name": "delete",
+   "cls": "com.acme.shop.order.OrderController",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderController.java",
+   "line": 57,
+   "layer": "Api",
+   "route": "/api/orders/{id}",
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.Customer",
+   "kind": "Type",
+   "name": "Customer",
+   "cls": "com.acme.shop.customer.Customer",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/Customer.java",
+   "line": 18,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.Customer.email",
+   "kind": "Field",
+   "name": "email",
+   "cls": "com.acme.shop.customer.Customer",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/Customer.java",
+   "line": 19,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.Customer.lastSeen",
+   "kind": "Field",
+   "name": "lastSeen",
+   "cls": "com.acme.shop.customer.Customer",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/Customer.java",
+   "line": 21,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.Customer.orders",
+   "kind": "Field",
+   "name": "orders",
+   "cls": "com.acme.shop.customer.Customer",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/Customer.java",
+   "line": 24,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.LegacyCustomerNote",
+   "kind": "Type",
+   "name": "LegacyCustomerNote",
+   "cls": "com.acme.shop.customer.LegacyCustomerNote",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/LegacyCustomerNote.java",
+   "line": 9,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.LegacyCustomerNote.id",
+   "kind": "Field",
+   "name": "id",
+   "cls": "com.acme.shop.customer.LegacyCustomerNote",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/LegacyCustomerNote.java",
+   "line": 11,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.LegacyCustomerNote.text",
+   "kind": "Field",
+   "name": "text",
+   "cls": "com.acme.shop.customer.LegacyCustomerNote",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/LegacyCustomerNote.java",
+   "line": 13,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.LegacyCustomerNote.getText()",
+   "kind": "Method",
+   "name": "getText",
+   "cls": "com.acme.shop.customer.LegacyCustomerNote",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/LegacyCustomerNote.java",
+   "line": 15,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.CustomerRepository",
+   "kind": "Type",
+   "name": "CustomerRepository",
+   "cls": "com.acme.shop.customer.CustomerRepository",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/CustomerRepository.java",
+   "line": 6,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.CustomerRepository.findByEmail(java.lang.String)",
+   "kind": "Method",
+   "name": "findByEmail",
+   "cls": "com.acme.shop.customer.CustomerRepository",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/CustomerRepository.java",
+   "line": 7,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.CustomerService",
+   "kind": "Type",
+   "name": "CustomerService",
+   "cls": "com.acme.shop.customer.CustomerService",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/CustomerService.java",
+   "line": 3,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.CustomerService.find(java.lang.Long)",
+   "kind": "Method",
+   "name": "find",
+   "cls": "com.acme.shop.customer.CustomerService",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/CustomerService.java",
+   "line": 4,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.CustomerService.register(java.lang.String)",
+   "kind": "Method",
+   "name": "register",
+   "cls": "com.acme.shop.customer.CustomerService",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/CustomerService.java",
+   "line": 6,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.CustomerService.touch(java.lang.Long)",
+   "kind": "Method",
+   "name": "touch",
+   "cls": "com.acme.shop.customer.CustomerService",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/CustomerService.java",
+   "line": 8,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.CustomerService.exists(java.lang.String)",
+   "kind": "Method",
+   "name": "exists",
+   "cls": "com.acme.shop.customer.CustomerService",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/CustomerService.java",
+   "line": 10,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.CustomerServiceImpl",
+   "kind": "Type",
+   "name": "CustomerServiceImpl",
+   "cls": "com.acme.shop.customer.CustomerServiceImpl",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/CustomerServiceImpl.java",
+   "line": 9,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.CustomerServiceImpl.customerRepository",
+   "kind": "Field",
+   "name": "customerRepository",
+   "cls": "com.acme.shop.customer.CustomerServiceImpl",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/CustomerServiceImpl.java",
+   "line": 10,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.CustomerServiceImpl.find(java.lang.Long)",
+   "kind": "Method",
+   "name": "find",
+   "cls": "com.acme.shop.customer.CustomerServiceImpl",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/CustomerServiceImpl.java",
+   "line": 13,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.CustomerServiceImpl.register(java.lang.String)",
+   "kind": "Method",
+   "name": "register",
+   "cls": "com.acme.shop.customer.CustomerServiceImpl",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/CustomerServiceImpl.java",
+   "line": 18,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.CustomerServiceImpl.touch(java.lang.Long)",
+   "kind": "Method",
+   "name": "touch",
+   "cls": "com.acme.shop.customer.CustomerServiceImpl",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/CustomerServiceImpl.java",
+   "line": 25,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.CustomerServiceImpl.exists(java.lang.String)",
+   "kind": "Method",
+   "name": "exists",
+   "cls": "com.acme.shop.customer.CustomerServiceImpl",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/CustomerServiceImpl.java",
+   "line": 32,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.CustomerApi",
+   "kind": "Type",
+   "name": "CustomerApi",
+   "cls": "com.acme.shop.customer.CustomerApi",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/CustomerApi.java",
+   "line": 10,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.CustomerApi.get(java.lang.Long)",
+   "kind": "Method",
+   "name": "get",
+   "cls": "com.acme.shop.customer.CustomerApi",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/CustomerApi.java",
+   "line": 12,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.CustomerApi.register(java.lang.String)",
+   "kind": "Method",
+   "name": "register",
+   "cls": "com.acme.shop.customer.CustomerApi",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/CustomerApi.java",
+   "line": 15,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.CustomerController",
+   "kind": "Type",
+   "name": "CustomerController",
+   "cls": "com.acme.shop.customer.CustomerController",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/CustomerController.java",
+   "line": 6,
+   "layer": "Api",
+   "route": null,
+   "role": "Controller"
+  },
+  {
+   "id": "com.acme.shop.customer.CustomerController.customerService",
+   "kind": "Field",
+   "name": "customerService",
+   "cls": "com.acme.shop.customer.CustomerController",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/CustomerController.java",
+   "line": 7,
+   "layer": "Api",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.CustomerController..ctor(com.acme.shop.customer.CustomerService)",
+   "kind": "Method",
+   "name": ".ctor",
+   "cls": "com.acme.shop.customer.CustomerController",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/CustomerController.java",
+   "line": 9,
+   "layer": "Api",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.CustomerController.get(java.lang.Long)",
+   "kind": "Method",
+   "name": "get",
+   "cls": "com.acme.shop.customer.CustomerController",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/CustomerController.java",
+   "line": 14,
+   "layer": "Api",
+   "route": "/api/customers/{id}",
+   "role": null,
+   "open": "OP-iface-route"
+  },
+  {
+   "id": "com.acme.shop.customer.CustomerController.register(java.lang.String)",
+   "kind": "Method",
+   "name": "register",
+   "cls": "com.acme.shop.customer.CustomerController",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/CustomerController.java",
+   "line": 19,
+   "layer": "Api",
+   "route": "/api/customers",
+   "role": null,
+   "open": "OP-iface-route"
+  },
+  {
+   "id": "com.acme.shop.catalog.Product",
+   "kind": "Type",
+   "name": "Product",
+   "cls": "com.acme.shop.catalog.Product",
+   "ns": "com.acme.shop.catalog",
+   "file": "src/main/java/com/acme/shop/catalog/Product.java",
+   "line": 14,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.catalog.Product.sku",
+   "kind": "Field",
+   "name": "sku",
+   "cls": "com.acme.shop.catalog.Product",
+   "ns": "com.acme.shop.catalog",
+   "file": "src/main/java/com/acme/shop/catalog/Product.java",
+   "line": 15,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.catalog.Product.categories",
+   "kind": "Field",
+   "name": "categories",
+   "cls": "com.acme.shop.catalog.Product",
+   "ns": "com.acme.shop.catalog",
+   "file": "src/main/java/com/acme/shop/catalog/Product.java",
+   "line": 19,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.catalog.Product.getSku()",
+   "kind": "Method",
+   "name": "getSku",
+   "cls": "com.acme.shop.catalog.Product",
+   "ns": "com.acme.shop.catalog",
+   "file": "src/main/java/com/acme/shop/catalog/Product.java",
+   "line": 21,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.catalog.Category",
+   "kind": "Type",
+   "name": "Category",
+   "cls": "com.acme.shop.catalog.Category",
+   "ns": "com.acme.shop.catalog",
+   "file": "src/main/java/com/acme/shop/catalog/Category.java",
+   "line": 12,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.catalog.Category.name",
+   "kind": "Field",
+   "name": "name",
+   "cls": "com.acme.shop.catalog.Category",
+   "ns": "com.acme.shop.catalog",
+   "file": "src/main/java/com/acme/shop/catalog/Category.java",
+   "line": 13,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.catalog.Category.products",
+   "kind": "Field",
+   "name": "products",
+   "cls": "com.acme.shop.catalog.Category",
+   "ns": "com.acme.shop.catalog",
+   "file": "src/main/java/com/acme/shop/catalog/Category.java",
+   "line": 16,
+   "layer": "Model",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.catalog.ProductRepository",
+   "kind": "Type",
+   "name": "ProductRepository",
+   "cls": "com.acme.shop.catalog.ProductRepository",
+   "ns": "com.acme.shop.catalog",
+   "file": "src/main/java/com/acme/shop/catalog/ProductRepository.java",
+   "line": 6,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.catalog.ProductRepository.findBySku(java.lang.String)",
+   "kind": "Method",
+   "name": "findBySku",
+   "cls": "com.acme.shop.catalog.ProductRepository",
+   "ns": "com.acme.shop.catalog",
+   "file": "src/main/java/com/acme/shop/catalog/ProductRepository.java",
+   "line": 7,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.catalog.ProductService",
+   "kind": "Type",
+   "name": "ProductService",
+   "cls": "com.acme.shop.catalog.ProductService",
+   "ns": "com.acme.shop.catalog",
+   "file": "src/main/java/com/acme/shop/catalog/ProductService.java",
+   "line": 8,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.catalog.ProductService.productRepository",
+   "kind": "Field",
+   "name": "productRepository",
+   "cls": "com.acme.shop.catalog.ProductService",
+   "ns": "com.acme.shop.catalog",
+   "file": "src/main/java/com/acme/shop/catalog/ProductService.java",
+   "line": 9,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.catalog.ProductService..ctor(com.acme.shop.catalog.ProductRepository)",
+   "kind": "Method",
+   "name": ".ctor",
+   "cls": "com.acme.shop.catalog.ProductService",
+   "ns": "com.acme.shop.catalog",
+   "file": "src/main/java/com/acme/shop/catalog/ProductService.java",
+   "line": 11,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.catalog.ProductService.repository()",
+   "kind": "Method",
+   "name": "repository",
+   "cls": "com.acme.shop.catalog.ProductService",
+   "ns": "com.acme.shop.catalog",
+   "file": "src/main/java/com/acme/shop/catalog/ProductService.java",
+   "line": 16,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.catalog.ProductService.label()",
+   "kind": "Method",
+   "name": "label",
+   "cls": "com.acme.shop.catalog.ProductService",
+   "ns": "com.acme.shop.catalog",
+   "file": "src/main/java/com/acme/shop/catalog/ProductService.java",
+   "line": 21,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.catalog.ProductService.require(java.lang.Long)",
+   "kind": "Method",
+   "name": "require",
+   "cls": "com.acme.shop.catalog.ProductService",
+   "ns": "com.acme.shop.catalog",
+   "file": "src/main/java/com/acme/shop/catalog/ProductService.java",
+   "line": 26,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.catalog.ProductService.bySku(java.lang.String)",
+   "kind": "Method",
+   "name": "bySku",
+   "cls": "com.acme.shop.catalog.ProductService",
+   "ns": "com.acme.shop.catalog",
+   "file": "src/main/java/com/acme/shop/catalog/ProductService.java",
+   "line": 30,
+   "layer": "Service",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.web.HomeController",
+   "kind": "Type",
+   "name": "HomeController",
+   "cls": "com.acme.shop.web.HomeController",
+   "ns": "com.acme.shop.web",
+   "file": "src/main/java/com/acme/shop/web/HomeController.java",
+   "line": 8,
+   "layer": "Controller",
+   "route": null,
+   "role": "Controller"
+  },
+  {
+   "id": "com.acme.shop.web.HomeController.orderService",
+   "kind": "Field",
+   "name": "orderService",
+   "cls": "com.acme.shop.web.HomeController",
+   "ns": "com.acme.shop.web",
+   "file": "src/main/java/com/acme/shop/web/HomeController.java",
+   "line": 9,
+   "layer": "Controller",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.web.HomeController..ctor(com.acme.shop.order.OrderService)",
+   "kind": "Method",
+   "name": ".ctor",
+   "cls": "com.acme.shop.web.HomeController",
+   "ns": "com.acme.shop.web",
+   "file": "src/main/java/com/acme/shop/web/HomeController.java",
+   "line": 11,
+   "layer": "Controller",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.web.HomeController.home()",
+   "kind": "Method",
+   "name": "home",
+   "cls": "com.acme.shop.web.HomeController",
+   "ns": "com.acme.shop.web",
+   "file": "src/main/java/com/acme/shop/web/HomeController.java",
+   "line": 16,
+   "layer": "Controller",
+   "route": "/",
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.web.HomeController.orders()",
+   "kind": "Method",
+   "name": "orders",
+   "cls": "com.acme.shop.web.HomeController",
+   "ns": "com.acme.shop.web",
+   "file": "src/main/java/com/acme/shop/web/HomeController.java",
+   "line": 21,
+   "layer": "Controller",
+   "route": "/orders",
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.jobs.ReportJob",
+   "kind": "Type",
+   "name": "ReportJob",
+   "cls": "com.acme.shop.jobs.ReportJob",
+   "ns": "com.acme.shop.jobs",
+   "file": "src/main/java/com/acme/shop/jobs/ReportJob.java",
+   "line": 9,
+   "layer": "Manager",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.jobs.ReportJob.nightly()",
+   "kind": "Method",
+   "name": "nightly",
+   "cls": "com.acme.shop.jobs.ReportJob",
+   "ns": "com.acme.shop.jobs",
+   "file": "src/main/java/com/acme/shop/jobs/ReportJob.java",
+   "line": 19,
+   "layer": "Manager",
+   "route": null,
+   "role": "Scheduled"
+  },
+  {
+   "id": "com.acme.shop.jobs.OrderEventListener",
+   "kind": "Type",
+   "name": "OrderEventListener",
+   "cls": "com.acme.shop.jobs.OrderEventListener",
+   "ns": "com.acme.shop.jobs",
+   "file": "src/main/java/com/acme/shop/jobs/OrderEventListener.java",
+   "line": 10,
+   "layer": "Manager",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.jobs.OrderEventListener.onMessage(java.lang.String)",
+   "kind": "Method",
+   "name": "onMessage",
+   "cls": "com.acme.shop.jobs.OrderEventListener",
+   "ns": "com.acme.shop.jobs",
+   "file": "src/main/java/com/acme/shop/jobs/OrderEventListener.java",
+   "line": 18,
+   "layer": "Manager",
+   "route": null,
+   "role": "Listener"
+  },
+  {
+   "id": "com.acme.shop.jobs.OrderEventListener.onSummary(com.acme.shop.order.OrderSummary)",
+   "kind": "Method",
+   "name": "onSummary",
+   "cls": "com.acme.shop.jobs.OrderEventListener",
+   "ns": "com.acme.shop.jobs",
+   "file": "src/main/java/com/acme/shop/jobs/OrderEventListener.java",
+   "line": 23,
+   "layer": "Manager",
+   "route": null,
+   "role": "Listener"
+  },
+  {
+   "id": "com.acme.shop.jobs.StartupRunner",
+   "kind": "Type",
+   "name": "StartupRunner",
+   "cls": "com.acme.shop.jobs.StartupRunner",
+   "ns": "com.acme.shop.jobs",
+   "file": "src/main/java/com/acme/shop/jobs/StartupRunner.java",
+   "line": 8,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.jobs.StartupRunner.run(java.lang.String[])",
+   "kind": "Method",
+   "name": "run",
+   "cls": "com.acme.shop.jobs.StartupRunner",
+   "ns": "com.acme.shop.jobs",
+   "file": "src/main/java/com/acme/shop/jobs/StartupRunner.java",
+   "line": 16,
+   "route": null,
+   "role": "Runner"
+  },
+  {
+   "id": "com.acme.shop.ShopApplication",
+   "kind": "Type",
+   "name": "ShopApplication",
+   "cls": "com.acme.shop.ShopApplication",
+   "ns": "com.acme.shop",
+   "file": "src/main/java/com/acme/shop/ShopApplication.java",
+   "line": 9,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.ShopApplication.main(java.lang.String[])",
+   "kind": "Method",
+   "name": "main",
+   "cls": "com.acme.shop.ShopApplication",
+   "ns": "com.acme.shop",
+   "file": "src/main/java/com/acme/shop/ShopApplication.java",
+   "line": 10,
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.dao.ReportDao",
+   "kind": "Type",
+   "name": "ReportDao",
+   "cls": "com.acme.shop.dao.ReportDao",
+   "ns": "com.acme.shop.dao",
+   "file": "src/main/java/com/acme/shop/dao/ReportDao.java",
+   "line": 9,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.dao.ReportDao.CUSTOMER_SQL",
+   "kind": "Constant",
+   "name": "CUSTOMER_SQL",
+   "cls": "com.acme.shop.dao.ReportDao",
+   "ns": "com.acme.shop.dao",
+   "file": "src/main/java/com/acme/shop/dao/ReportDao.java",
+   "line": 10,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.dao.ReportDao.jdbc",
+   "kind": "Field",
+   "name": "jdbc",
+   "cls": "com.acme.shop.dao.ReportDao",
+   "ns": "com.acme.shop.dao",
+   "file": "src/main/java/com/acme/shop/dao/ReportDao.java",
+   "line": 12,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.dao.ReportDao.countOrders(java.lang.String)",
+   "kind": "Method",
+   "name": "countOrders",
+   "cls": "com.acme.shop.dao.ReportDao",
+   "ns": "com.acme.shop.dao",
+   "file": "src/main/java/com/acme/shop/dao/ReportDao.java",
+   "line": 18,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.dao.ReportDao.customerByEmail(java.lang.String)",
+   "kind": "Method",
+   "name": "customerByEmail",
+   "cls": "com.acme.shop.dao.ReportDao",
+   "ns": "com.acme.shop.dao",
+   "file": "src/main/java/com/acme/shop/dao/ReportDao.java",
+   "line": 22,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.dao.ReportDao.orderOwners()",
+   "kind": "Method",
+   "name": "orderOwners",
+   "cls": "com.acme.shop.dao.ReportDao",
+   "ns": "com.acme.shop.dao",
+   "file": "src/main/java/com/acme/shop/dao/ReportDao.java",
+   "line": 26,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.dao.ReportDao.addLine(java.lang.Long,java.lang.Long)",
+   "kind": "Method",
+   "name": "addLine",
+   "cls": "com.acme.shop.dao.ReportDao",
+   "ns": "com.acme.shop.dao",
+   "file": "src/main/java/com/acme/shop/dao/ReportDao.java",
+   "line": 30,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.dao.ReportDao.closeOrder(java.lang.Long)",
+   "kind": "Method",
+   "name": "closeOrder",
+   "cls": "com.acme.shop.dao.ReportDao",
+   "ns": "com.acme.shop.dao",
+   "file": "src/main/java/com/acme/shop/dao/ReportDao.java",
+   "line": 34,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.dao.ReportDao.audit(java.lang.String)",
+   "kind": "Method",
+   "name": "audit",
+   "cls": "com.acme.shop.dao.ReportDao",
+   "ns": "com.acme.shop.dao",
+   "file": "src/main/java/com/acme/shop/dao/ReportDao.java",
+   "line": 38,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.dao.ReportDao.dump(java.lang.String)",
+   "kind": "Method",
+   "name": "dump",
+   "cls": "com.acme.shop.dao.ReportDao",
+   "ns": "com.acme.shop.dao",
+   "file": "src/main/java/com/acme/shop/dao/ReportDao.java",
+   "line": 42,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.dao.StockDao",
+   "kind": "Type",
+   "name": "StockDao",
+   "cls": "com.acme.shop.dao.StockDao",
+   "ns": "com.acme.shop.dao",
+   "file": "src/main/java/com/acme/shop/dao/StockDao.java",
+   "line": 8,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.dao.StockDao.jdbc",
+   "kind": "Field",
+   "name": "jdbc",
+   "cls": "com.acme.shop.dao.StockDao",
+   "ns": "com.acme.shop.dao",
+   "file": "src/main/java/com/acme/shop/dao/StockDao.java",
+   "line": 9,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.dao.StockDao.purge(int)",
+   "kind": "Method",
+   "name": "purge",
+   "cls": "com.acme.shop.dao.StockDao",
+   "ns": "com.acme.shop.dao",
+   "file": "src/main/java/com/acme/shop/dao/StockDao.java",
+   "line": 15,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.dao.StockDao.recalc(java.lang.Long)",
+   "kind": "Method",
+   "name": "recalc",
+   "cls": "com.acme.shop.dao.StockDao",
+   "ns": "com.acme.shop.dao",
+   "file": "src/main/java/com/acme/shop/dao/StockDao.java",
+   "line": 19,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.dao.LegacyOrderDao",
+   "kind": "Type",
+   "name": "LegacyOrderDao",
+   "cls": "com.acme.shop.dao.LegacyOrderDao",
+   "ns": "com.acme.shop.dao",
+   "file": "src/main/java/com/acme/shop/dao/LegacyOrderDao.java",
+   "line": 13,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.dao.LegacyOrderDao.em",
+   "kind": "Field",
+   "name": "em",
+   "cls": "com.acme.shop.dao.LegacyOrderDao",
+   "ns": "com.acme.shop.dao",
+   "file": "src/main/java/com/acme/shop/dao/LegacyOrderDao.java",
+   "line": 15,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.dao.LegacyOrderDao.save(com.acme.shop.order.Order)",
+   "kind": "Method",
+   "name": "save",
+   "cls": "com.acme.shop.dao.LegacyOrderDao",
+   "ns": "com.acme.shop.dao",
+   "file": "src/main/java/com/acme/shop/dao/LegacyOrderDao.java",
+   "line": 17,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.dao.LegacyOrderDao.load(java.lang.Long)",
+   "kind": "Method",
+   "name": "load",
+   "cls": "com.acme.shop.dao.LegacyOrderDao",
+   "ns": "com.acme.shop.dao",
+   "file": "src/main/java/com/acme/shop/dao/LegacyOrderDao.java",
+   "line": 21,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.dao.LegacyOrderDao.customers()",
+   "kind": "Method",
+   "name": "customers",
+   "cls": "com.acme.shop.dao.LegacyOrderDao",
+   "ns": "com.acme.shop.dao",
+   "file": "src/main/java/com/acme/shop/dao/LegacyOrderDao.java",
+   "line": 26,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.dao.LegacyOrderDao.activeProducts()",
+   "kind": "Method",
+   "name": "activeProducts",
+   "cls": "com.acme.shop.dao.LegacyOrderDao",
+   "ns": "com.acme.shop.dao",
+   "file": "src/main/java/com/acme/shop/dao/LegacyOrderDao.java",
+   "line": 31,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.dao.LegacyOrderDao.addNote(com.acme.shop.customer.LegacyCustomerNote)",
+   "kind": "Method",
+   "name": "addNote",
+   "cls": "com.acme.shop.dao.LegacyOrderDao",
+   "ns": "com.acme.shop.dao",
+   "file": "src/main/java/com/acme/shop/dao/LegacyOrderDao.java",
+   "line": 35,
+   "layer": "Repository",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceTest",
+   "kind": "Type",
+   "name": "OrderServiceTest",
+   "cls": "com.acme.shop.order.OrderServiceTest",
+   "ns": "com.acme.shop.order",
+   "file": "src/test/java/com/acme/shop/order/OrderServiceTest.java",
+   "line": 13,
+   "layer": "Test",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceTest.repo",
+   "kind": "Field",
+   "name": "repo",
+   "cls": "com.acme.shop.order.OrderServiceTest",
+   "ns": "com.acme.shop.order",
+   "file": "src/test/java/com/acme/shop/order/OrderServiceTest.java",
+   "line": 14,
+   "layer": "Test",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceTest.customers",
+   "kind": "Field",
+   "name": "customers",
+   "cls": "com.acme.shop.order.OrderServiceTest",
+   "ns": "com.acme.shop.order",
+   "file": "src/test/java/com/acme/shop/order/OrderServiceTest.java",
+   "line": 15,
+   "layer": "Test",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceTest.service",
+   "kind": "Field",
+   "name": "service",
+   "cls": "com.acme.shop.order.OrderServiceTest",
+   "ns": "com.acme.shop.order",
+   "file": "src/test/java/com/acme/shop/order/OrderServiceTest.java",
+   "line": 16,
+   "layer": "Test",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceTest.setUp()",
+   "kind": "Method",
+   "name": "setUp",
+   "cls": "com.acme.shop.order.OrderServiceTest",
+   "ns": "com.acme.shop.order",
+   "file": "src/test/java/com/acme/shop/order/OrderServiceTest.java",
+   "line": 19,
+   "layer": "Test",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceTest.findsOrder()",
+   "kind": "Method",
+   "name": "findsOrder",
+   "cls": "com.acme.shop.order.OrderServiceTest",
+   "ns": "com.acme.shop.order",
+   "file": "src/test/java/com/acme/shop/order/OrderServiceTest.java",
+   "line": 24,
+   "layer": "Test",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceTest.listsByEmail()",
+   "kind": "Method",
+   "name": "listsByEmail",
+   "cls": "com.acme.shop.order.OrderServiceTest",
+   "ns": "com.acme.shop.order",
+   "file": "src/test/java/com/acme/shop/order/OrderServiceTest.java",
+   "line": 30,
+   "layer": "Test",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderControllerTest",
+   "kind": "Type",
+   "name": "OrderControllerTest",
+   "cls": "com.acme.shop.order.OrderControllerTest",
+   "ns": "com.acme.shop.order",
+   "file": "src/test/java/com/acme/shop/order/OrderControllerTest.java",
+   "line": 8,
+   "layer": "Test",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.order.OrderControllerTest.getsOrder()",
+   "kind": "Method",
+   "name": "getsOrder",
+   "cls": "com.acme.shop.order.OrderControllerTest",
+   "ns": "com.acme.shop.order",
+   "file": "src/test/java/com/acme/shop/order/OrderControllerTest.java",
+   "line": 10,
+   "layer": "Test",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.CustomerServiceTest",
+   "kind": "Type",
+   "name": "CustomerServiceTest",
+   "cls": "com.acme.shop.customer.CustomerServiceTest",
+   "ns": "com.acme.shop.customer",
+   "file": "src/test/java/com/acme/shop/customer/CustomerServiceTest.java",
+   "line": 8,
+   "layer": "Test",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "com.acme.shop.customer.CustomerServiceTest.registersCustomer()",
+   "kind": "Method",
+   "name": "registersCustomer",
+   "cls": "com.acme.shop.customer.CustomerServiceTest",
+   "ns": "com.acme.shop.customer",
+   "file": "src/test/java/com/acme/shop/customer/CustomerServiceTest.java",
+   "line": 10,
+   "layer": "Test",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "table:orders",
+   "kind": "Table",
+   "layer": "Table",
+   "name": "orders",
+   "cls": "Order",
+   "ns": "",
+   "file": "src/main/java/com/acme/shop/order/Order.java",
+   "line": 20,
+   "route": null,
+   "role": null,
+   "summary": "Table orders (entity Order)"
+  },
+  {
+   "id": "table:OrderLine",
+   "kind": "Table",
+   "layer": "Table",
+   "name": "OrderLine",
+   "cls": "OrderLine",
+   "ns": "",
+   "file": "src/main/java/com/acme/shop/order/OrderLine.java",
+   "line": 11,
+   "route": null,
+   "role": null,
+   "summary": "Table OrderLine (entity OrderLine)"
+  },
+  {
+   "id": "table:customers",
+   "kind": "Table",
+   "layer": "Table",
+   "name": "customers",
+   "cls": "Customer",
+   "ns": "",
+   "file": "src/main/java/com/acme/shop/customer/Customer.java",
+   "line": 18,
+   "route": null,
+   "role": null,
+   "summary": "Table customers (entity Customer)"
+  },
+  {
+   "id": "table:products",
+   "kind": "Table",
+   "layer": "Table",
+   "name": "products",
+   "cls": "Product",
+   "ns": "",
+   "file": "src/main/java/com/acme/shop/catalog/Product.java",
+   "line": 14,
+   "route": null,
+   "role": null,
+   "summary": "Table products (entity Product)"
+  },
+  {
+   "id": "table:categories",
+   "kind": "Table",
+   "layer": "Table",
+   "name": "categories",
+   "cls": "Category",
+   "ns": "",
+   "file": "src/main/java/com/acme/shop/catalog/Category.java",
+   "line": 12,
+   "route": null,
+   "role": null,
+   "summary": "Table categories (entity Category)"
+  },
+  {
+   "id": "table:customer_notes",
+   "kind": "Table",
+   "layer": "Table",
+   "name": "customer_notes",
+   "cls": "LegacyCustomerNote",
+   "ns": "",
+   "file": "src/main/java/com/acme/shop/customer/LegacyCustomerNote.java",
+   "line": 9,
+   "route": null,
+   "role": null,
+   "summary": "Table customer_notes (entity LegacyCustomerNote)"
+  },
+  {
+   "id": "table:audit_log",
+   "kind": "Table",
+   "layer": "Table",
+   "name": "audit_log",
+   "file": "src/main/resources/db/migration/V1__init.sql",
+   "line": 2,
+   "open": "OP-sql-only-table"
+  },
+  {
+   "id": "db:proc:calc_order_total",
+   "kind": "Procedure",
+   "layer": "Procedure",
+   "name": "calc_order_total",
+   "cls": "StoredProcedure",
+   "ns": "db",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "db:proc:purge_stock",
+   "kind": "Procedure",
+   "layer": "Procedure",
+   "name": "purge_stock",
+   "cls": "StoredProcedure",
+   "ns": "db",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "db:proc:recalc_stock",
+   "kind": "Procedure",
+   "layer": "Procedure",
+   "name": "recalc_stock",
+   "cls": "StoredProcedure",
+   "ns": "db",
+   "route": null,
+   "role": null
+  },
+  {
+   "id": "org.springframework.data.repository.CrudRepository<com.acme.shop.customer.Customer, java.lang.Long>.save(S)",
+   "kind": "Method",
+   "layer": "Repository",
+   "name": "save",
+   "cls": "com.acme.shop.customer.CustomerRepository",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/CustomerRepository.java",
+   "line": 6,
+   "route": null,
+   "role": "closed-generic"
+  },
+  {
+   "id": "org.springframework.data.repository.CrudRepository<com.acme.shop.customer.Customer, java.lang.Long>.findById(ID)",
+   "kind": "Method",
+   "layer": "Repository",
+   "name": "findById",
+   "cls": "com.acme.shop.customer.CustomerRepository",
+   "ns": "com.acme.shop.customer",
+   "file": "src/main/java/com/acme/shop/customer/CustomerRepository.java",
+   "line": 6,
+   "route": null,
+   "role": "closed-generic",
+   "open": "OP-closed-decl"
+  },
+  {
+   "id": "org.springframework.data.jpa.repository.JpaRepository<com.acme.shop.order.Order, java.lang.Long>.save(S)",
+   "kind": "Method",
+   "layer": "Repository",
+   "name": "save",
+   "cls": "com.acme.shop.order.OrderRepository",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderRepository.java",
+   "line": 11,
+   "route": null,
+   "role": "closed-generic",
+   "open": "OP-closed-decl"
+  },
+  {
+   "id": "org.springframework.data.jpa.repository.JpaRepository<com.acme.shop.order.Order, java.lang.Long>.findById(ID)",
+   "kind": "Method",
+   "layer": "Repository",
+   "name": "findById",
+   "cls": "com.acme.shop.order.OrderRepository",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderRepository.java",
+   "line": 11,
+   "route": null,
+   "role": "closed-generic",
+   "open": "OP-closed-decl"
+  },
+  {
+   "id": "org.springframework.data.jpa.repository.JpaRepository<com.acme.shop.order.Order, java.lang.Long>.deleteById(ID)",
+   "kind": "Method",
+   "layer": "Repository",
+   "name": "deleteById",
+   "cls": "com.acme.shop.order.OrderRepository",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderRepository.java",
+   "line": 11,
+   "route": null,
+   "role": "closed-generic",
+   "open": "OP-closed-decl"
+  },
+  {
+   "id": "org.springframework.data.jpa.repository.JpaRepository<com.acme.shop.order.Order, java.lang.Long>.findAll()",
+   "kind": "Method",
+   "layer": "Repository",
+   "name": "findAll",
+   "cls": "com.acme.shop.order.OrderRepository",
+   "ns": "com.acme.shop.order",
+   "file": "src/main/java/com/acme/shop/order/OrderRepository.java",
+   "line": 11,
+   "route": null,
+   "role": "closed-generic",
+   "open": "OP-closed-decl"
+  }
+ ],
+ "edges": [
+  {
+   "from": "com.acme.shop.common.BaseEntity",
+   "to": "com.acme.shop.common.BaseEntity.id",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.common.BaseEntity",
+   "to": "com.acme.shop.common.BaseEntity.getId()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.common.Address",
+   "to": "com.acme.shop.common.Address.city",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.common.Address",
+   "to": "com.acme.shop.common.Address.getCity()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.common.ApiPaths",
+   "to": "com.acme.shop.common.ApiPaths.RECENT",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.common.ApiPaths",
+   "to": "com.acme.shop.common.ApiPaths..ctor()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.common.AbstractCrudService",
+   "to": "com.acme.shop.common.AbstractCrudService.repository()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.common.AbstractCrudService",
+   "to": "com.acme.shop.common.AbstractCrudService.label()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.common.AbstractCrudService",
+   "to": "com.acme.shop.common.AbstractCrudService.require(java.lang.Long)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.util.Strings",
+   "to": "com.acme.shop.util.Strings..ctor()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.util.Strings",
+   "to": "com.acme.shop.util.Strings.join(java.lang.String,java.lang.String[])",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.util.Strings",
+   "to": "com.acme.shop.util.Strings.blank(int)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.util.Fmt",
+   "to": "com.acme.shop.util.Fmt..ctor()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.util.Fmt",
+   "to": "com.acme.shop.util.Fmt.of(com.acme.shop.order.Order)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.util.Fmt",
+   "to": "com.acme.shop.util.Fmt.of(com.acme.shop.customer.Customer)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.util.Fmt",
+   "to": "com.acme.shop.util.Fmt.of(int)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderStatus",
+   "to": "com.acme.shop.order.OrderStatus.OPEN",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderStatus",
+   "to": "com.acme.shop.order.OrderStatus.CLOSED",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderStatus",
+   "to": "com.acme.shop.order.OrderStatus.terminal",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderStatus",
+   "to": "com.acme.shop.order.OrderStatus..ctor(boolean)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderStatus",
+   "to": "com.acme.shop.order.OrderStatus.isTerminal()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.Order",
+   "to": "com.acme.shop.order.Order.status",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.Order",
+   "to": "com.acme.shop.order.Order.customer",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.Order",
+   "to": "com.acme.shop.order.Order.lines",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.Order",
+   "to": "com.acme.shop.order.Order.shipTo",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.Order",
+   "to": "com.acme.shop.order.Order.getStatus()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.Order",
+   "to": "com.acme.shop.order.Order.setStatus(com.acme.shop.order.OrderStatus)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.Order",
+   "to": "com.acme.shop.order.Order.getCustomer()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.Order",
+   "to": "com.acme.shop.order.Order.getLines()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderLine",
+   "to": "com.acme.shop.order.OrderLine.order",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderLine",
+   "to": "com.acme.shop.order.OrderLine.product",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderLine",
+   "to": "com.acme.shop.order.OrderLine.quantity",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderLine",
+   "to": "com.acme.shop.order.OrderLine.price",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderLine",
+   "to": "com.acme.shop.order.OrderLine.getPrice()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderSummary",
+   "to": "com.acme.shop.order.OrderSummary.id",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderSummary",
+   "to": "com.acme.shop.order.OrderSummary.status",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderSummary",
+   "to": "com.acme.shop.order.OrderSummary.total",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderDto",
+   "to": "com.acme.shop.order.OrderDto.id",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderDto",
+   "to": "com.acme.shop.order.OrderDto.status",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderDto",
+   "to": "com.acme.shop.order.OrderDto.total",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderDto",
+   "to": "com.acme.shop.order.OrderDto.of(com.acme.shop.order.Order)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderNotifier",
+   "to": "com.acme.shop.order.OrderNotifier.notifyCreated(com.acme.shop.order.Order)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderRepository",
+   "to": "com.acme.shop.order.OrderRepository.findByCustomerEmail(java.lang.String)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderRepository",
+   "to": "com.acme.shop.order.OrderRepository.countByStatus(com.acme.shop.order.OrderStatus)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderRepository",
+   "to": "com.acme.shop.order.OrderRepository.deleteByStatus(com.acme.shop.order.OrderStatus)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderRepository",
+   "to": "com.acme.shop.order.OrderRepository.findOpen(com.acme.shop.order.OrderStatus)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderRepository",
+   "to": "com.acme.shop.order.OrderRepository.updateStatus(java.lang.Long,com.acme.shop.order.OrderStatus)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderRepository",
+   "to": "com.acme.shop.order.OrderRepository.nativeByEmail(java.lang.String)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderRepository",
+   "to": "com.acme.shop.order.OrderRepository.calcTotal(java.lang.Long)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderService",
+   "to": "com.acme.shop.order.OrderService.find(java.lang.Long)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderService",
+   "to": "com.acme.shop.order.OrderService.find(java.lang.String)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderService",
+   "to": "com.acme.shop.order.OrderService.create(com.acme.shop.order.Order)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderService",
+   "to": "com.acme.shop.order.OrderService.remove(java.lang.Long)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderService",
+   "to": "com.acme.shop.order.OrderService.byEmail(java.lang.String)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderService",
+   "to": "com.acme.shop.order.OrderService.byEmailNative(java.lang.String)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderService",
+   "to": "com.acme.shop.order.OrderService.open()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderService",
+   "to": "com.acme.shop.order.OrderService.countOpen()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderService",
+   "to": "com.acme.shop.order.OrderService.purge()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderService",
+   "to": "com.acme.shop.order.OrderService.recent()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderService",
+   "to": "com.acme.shop.order.OrderService.totalOf(java.lang.Long)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderService",
+   "to": "com.acme.shop.order.OrderService.close(java.lang.Long)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderService",
+   "to": "com.acme.shop.order.OrderService.describe(com.acme.shop.order.Order)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderService",
+   "to": "com.acme.shop.order.OrderService.summaries()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderService",
+   "to": "com.acme.shop.order.OrderService.broadcast()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl",
+   "to": "com.acme.shop.order.OrderServiceImpl.orderRepository",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl",
+   "to": "com.acme.shop.order.OrderServiceImpl.customerService",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl",
+   "to": "com.acme.shop.order.OrderServiceImpl.notifier",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl",
+   "to": "com.acme.shop.order.OrderServiceImpl..ctor(com.acme.shop.order.OrderRepository,com.acme.shop.customer.CustomerService)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl",
+   "to": "com.acme.shop.order.OrderServiceImpl.find(java.lang.Long)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl",
+   "to": "com.acme.shop.order.OrderServiceImpl.find(java.lang.String)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl",
+   "to": "com.acme.shop.order.OrderServiceImpl.create(com.acme.shop.order.Order)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl",
+   "to": "com.acme.shop.order.OrderServiceImpl.remove(java.lang.Long)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl",
+   "to": "com.acme.shop.order.OrderServiceImpl.byEmail(java.lang.String)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl",
+   "to": "com.acme.shop.order.OrderServiceImpl.byEmailNative(java.lang.String)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl",
+   "to": "com.acme.shop.order.OrderServiceImpl.open()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl",
+   "to": "com.acme.shop.order.OrderServiceImpl.countOpen()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl",
+   "to": "com.acme.shop.order.OrderServiceImpl.purge()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl",
+   "to": "com.acme.shop.order.OrderServiceImpl.recent()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl",
+   "to": "com.acme.shop.order.OrderServiceImpl.totalOf(java.lang.Long)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl",
+   "to": "com.acme.shop.order.OrderServiceImpl.close(java.lang.Long)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl",
+   "to": "com.acme.shop.order.OrderServiceImpl.describe(com.acme.shop.order.Order)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl",
+   "to": "com.acme.shop.order.OrderServiceImpl.summaries()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl",
+   "to": "com.acme.shop.order.OrderServiceImpl.broadcast()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl",
+   "to": "com.acme.shop.order.OrderServiceImpl.toSummary(com.acme.shop.order.Order)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl",
+   "to": "com.acme.shop.order.OrderServiceImpl.Totals",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.Totals",
+   "to": "com.acme.shop.order.OrderServiceImpl.Totals.sum",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.Totals",
+   "to": "com.acme.shop.order.OrderServiceImpl.Totals.add(java.math.BigDecimal)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.Totals",
+   "to": "com.acme.shop.order.OrderServiceImpl.Totals.sum()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderController",
+   "to": "com.acme.shop.order.OrderController.orderService",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderController",
+   "to": "com.acme.shop.order.OrderController..ctor(com.acme.shop.order.OrderService)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderController",
+   "to": "com.acme.shop.order.OrderController.get(java.lang.Long)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderController",
+   "to": "com.acme.shop.order.OrderController.getByRef(java.lang.String)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderController",
+   "to": "com.acme.shop.order.OrderController.recent()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderController",
+   "to": "com.acme.shop.order.OrderController.search(java.lang.String)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderController",
+   "to": "com.acme.shop.order.OrderController.total(java.lang.Long)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderController",
+   "to": "com.acme.shop.order.OrderController.create(com.acme.shop.order.Order)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderController",
+   "to": "com.acme.shop.order.OrderController.delete(java.lang.Long)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.customer.Customer",
+   "to": "com.acme.shop.customer.Customer.email",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.customer.Customer",
+   "to": "com.acme.shop.customer.Customer.lastSeen",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.customer.Customer",
+   "to": "com.acme.shop.customer.Customer.orders",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.customer.LegacyCustomerNote",
+   "to": "com.acme.shop.customer.LegacyCustomerNote.id",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.customer.LegacyCustomerNote",
+   "to": "com.acme.shop.customer.LegacyCustomerNote.text",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.customer.LegacyCustomerNote",
+   "to": "com.acme.shop.customer.LegacyCustomerNote.getText()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerRepository",
+   "to": "com.acme.shop.customer.CustomerRepository.findByEmail(java.lang.String)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerService",
+   "to": "com.acme.shop.customer.CustomerService.find(java.lang.Long)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerService",
+   "to": "com.acme.shop.customer.CustomerService.register(java.lang.String)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerService",
+   "to": "com.acme.shop.customer.CustomerService.touch(java.lang.Long)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerService",
+   "to": "com.acme.shop.customer.CustomerService.exists(java.lang.String)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerServiceImpl",
+   "to": "com.acme.shop.customer.CustomerServiceImpl.customerRepository",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerServiceImpl",
+   "to": "com.acme.shop.customer.CustomerServiceImpl.find(java.lang.Long)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerServiceImpl",
+   "to": "com.acme.shop.customer.CustomerServiceImpl.register(java.lang.String)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerServiceImpl",
+   "to": "com.acme.shop.customer.CustomerServiceImpl.touch(java.lang.Long)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerServiceImpl",
+   "to": "com.acme.shop.customer.CustomerServiceImpl.exists(java.lang.String)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerApi",
+   "to": "com.acme.shop.customer.CustomerApi.get(java.lang.Long)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerApi",
+   "to": "com.acme.shop.customer.CustomerApi.register(java.lang.String)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerController",
+   "to": "com.acme.shop.customer.CustomerController.customerService",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerController",
+   "to": "com.acme.shop.customer.CustomerController..ctor(com.acme.shop.customer.CustomerService)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerController",
+   "to": "com.acme.shop.customer.CustomerController.get(java.lang.Long)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerController",
+   "to": "com.acme.shop.customer.CustomerController.register(java.lang.String)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.catalog.Product",
+   "to": "com.acme.shop.catalog.Product.sku",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.catalog.Product",
+   "to": "com.acme.shop.catalog.Product.categories",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.catalog.Product",
+   "to": "com.acme.shop.catalog.Product.getSku()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.catalog.Category",
+   "to": "com.acme.shop.catalog.Category.name",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.catalog.Category",
+   "to": "com.acme.shop.catalog.Category.products",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.catalog.ProductRepository",
+   "to": "com.acme.shop.catalog.ProductRepository.findBySku(java.lang.String)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.catalog.ProductService",
+   "to": "com.acme.shop.catalog.ProductService.productRepository",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.catalog.ProductService",
+   "to": "com.acme.shop.catalog.ProductService..ctor(com.acme.shop.catalog.ProductRepository)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.catalog.ProductService",
+   "to": "com.acme.shop.catalog.ProductService.repository()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.catalog.ProductService",
+   "to": "com.acme.shop.catalog.ProductService.label()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.catalog.ProductService",
+   "to": "com.acme.shop.catalog.ProductService.require(java.lang.Long)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.catalog.ProductService",
+   "to": "com.acme.shop.catalog.ProductService.bySku(java.lang.String)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.web.HomeController",
+   "to": "com.acme.shop.web.HomeController.orderService",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.web.HomeController",
+   "to": "com.acme.shop.web.HomeController..ctor(com.acme.shop.order.OrderService)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.web.HomeController",
+   "to": "com.acme.shop.web.HomeController.home()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.web.HomeController",
+   "to": "com.acme.shop.web.HomeController.orders()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.jobs.ReportJob",
+   "to": "com.acme.shop.jobs.ReportJob.nightly()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.jobs.OrderEventListener",
+   "to": "com.acme.shop.jobs.OrderEventListener.onMessage(java.lang.String)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.jobs.OrderEventListener",
+   "to": "com.acme.shop.jobs.OrderEventListener.onSummary(com.acme.shop.order.OrderSummary)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.jobs.StartupRunner",
+   "to": "com.acme.shop.jobs.StartupRunner.run(java.lang.String[])",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.ShopApplication",
+   "to": "com.acme.shop.ShopApplication.main(java.lang.String[])",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao",
+   "to": "com.acme.shop.dao.ReportDao.CUSTOMER_SQL",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao",
+   "to": "com.acme.shop.dao.ReportDao.jdbc",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao",
+   "to": "com.acme.shop.dao.ReportDao.countOrders(java.lang.String)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao",
+   "to": "com.acme.shop.dao.ReportDao.customerByEmail(java.lang.String)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao",
+   "to": "com.acme.shop.dao.ReportDao.orderOwners()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao",
+   "to": "com.acme.shop.dao.ReportDao.addLine(java.lang.Long,java.lang.Long)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao",
+   "to": "com.acme.shop.dao.ReportDao.closeOrder(java.lang.Long)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao",
+   "to": "com.acme.shop.dao.ReportDao.audit(java.lang.String)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao",
+   "to": "com.acme.shop.dao.ReportDao.dump(java.lang.String)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.dao.StockDao",
+   "to": "com.acme.shop.dao.StockDao.jdbc",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.dao.StockDao",
+   "to": "com.acme.shop.dao.StockDao.purge(int)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.dao.StockDao",
+   "to": "com.acme.shop.dao.StockDao.recalc(java.lang.Long)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.dao.LegacyOrderDao",
+   "to": "com.acme.shop.dao.LegacyOrderDao.em",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.dao.LegacyOrderDao",
+   "to": "com.acme.shop.dao.LegacyOrderDao.save(com.acme.shop.order.Order)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.dao.LegacyOrderDao",
+   "to": "com.acme.shop.dao.LegacyOrderDao.load(java.lang.Long)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.dao.LegacyOrderDao",
+   "to": "com.acme.shop.dao.LegacyOrderDao.customers()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.dao.LegacyOrderDao",
+   "to": "com.acme.shop.dao.LegacyOrderDao.activeProducts()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.dao.LegacyOrderDao",
+   "to": "com.acme.shop.dao.LegacyOrderDao.addNote(com.acme.shop.customer.LegacyCustomerNote)",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceTest",
+   "to": "com.acme.shop.order.OrderServiceTest.repo",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceTest",
+   "to": "com.acme.shop.order.OrderServiceTest.customers",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceTest",
+   "to": "com.acme.shop.order.OrderServiceTest.service",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceTest",
+   "to": "com.acme.shop.order.OrderServiceTest.setUp()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceTest",
+   "to": "com.acme.shop.order.OrderServiceTest.findsOrder()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceTest",
+   "to": "com.acme.shop.order.OrderServiceTest.listsByEmail()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderControllerTest",
+   "to": "com.acme.shop.order.OrderControllerTest.getsOrder()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerServiceTest",
+   "to": "com.acme.shop.customer.CustomerServiceTest.registersCustomer()",
+   "type": "contains"
+  },
+  {
+   "from": "com.acme.shop.order.OrderController.get(java.lang.Long)",
+   "to": "com.acme.shop.order.OrderService.find(java.lang.Long)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderController.get(java.lang.Long)",
+   "to": "com.acme.shop.order.OrderDto.of(com.acme.shop.order.Order)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderController.getByRef(java.lang.String)",
+   "to": "com.acme.shop.order.OrderService.find(java.lang.String)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderController.getByRef(java.lang.String)",
+   "to": "com.acme.shop.order.OrderDto.of(com.acme.shop.order.Order)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderController.recent()",
+   "to": "com.acme.shop.order.OrderService.recent()",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderController.recent()",
+   "to": "com.acme.shop.order.OrderDto.of(com.acme.shop.order.Order)",
+   "type": "calls",
+   "open": "OP-method-ref"
+  },
+  {
+   "from": "com.acme.shop.order.OrderController.search(java.lang.String)",
+   "to": "com.acme.shop.order.OrderService.byEmail(java.lang.String)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderController.total(java.lang.Long)",
+   "to": "com.acme.shop.order.OrderService.totalOf(java.lang.Long)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderController.create(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.order.OrderService.create(com.acme.shop.order.Order)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderController.create(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.order.OrderDto.of(com.acme.shop.order.Order)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderController.delete(java.lang.Long)",
+   "to": "com.acme.shop.order.OrderService.remove(java.lang.Long)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.find(java.lang.String)",
+   "to": "com.acme.shop.order.OrderServiceImpl.find(java.lang.Long)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.create(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.customer.CustomerService.touch(java.lang.Long)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.create(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.order.Order.getCustomer()",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.create(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.common.BaseEntity.getId()",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.create(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.order.OrderNotifier.notifyCreated(com.acme.shop.order.Order)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.byEmail(java.lang.String)",
+   "to": "com.acme.shop.order.OrderRepository.findByCustomerEmail(java.lang.String)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.byEmailNative(java.lang.String)",
+   "to": "com.acme.shop.order.OrderRepository.nativeByEmail(java.lang.String)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.open()",
+   "to": "com.acme.shop.order.OrderRepository.findOpen(com.acme.shop.order.OrderStatus)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.countOpen()",
+   "to": "com.acme.shop.order.OrderRepository.countByStatus(com.acme.shop.order.OrderStatus)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.purge()",
+   "to": "com.acme.shop.order.OrderRepository.deleteByStatus(com.acme.shop.order.OrderStatus)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.recent()",
+   "to": "com.acme.shop.util.Strings.blank(int)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.totalOf(java.lang.Long)",
+   "to": "com.acme.shop.order.OrderRepository.calcTotal(java.lang.Long)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.close(java.lang.Long)",
+   "to": "com.acme.shop.order.OrderRepository.updateStatus(java.lang.Long,com.acme.shop.order.OrderStatus)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.describe(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.util.Fmt.of(com.acme.shop.order.Order)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.describe(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.util.Fmt.of(com.acme.shop.customer.Customer)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.describe(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.util.Fmt.of(int)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.describe(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.order.Order.getCustomer()",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.describe(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.order.Order.getLines()",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.describe(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.util.Strings.join(java.lang.String,java.lang.String[])",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.describe(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.order.OrderNotifier.notifyCreated(com.acme.shop.order.Order)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.summaries()",
+   "to": "com.acme.shop.order.OrderServiceImpl.toSummary(com.acme.shop.order.Order)",
+   "type": "calls",
+   "open": "OP-method-ref"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.broadcast()",
+   "to": "com.acme.shop.order.OrderServiceImpl.recent()",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.broadcast()",
+   "to": "com.acme.shop.order.OrderNotifier.notifyCreated(com.acme.shop.order.Order)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.toSummary(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.order.OrderServiceImpl.Totals.add(java.math.BigDecimal)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.toSummary(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.order.OrderServiceImpl.Totals.sum()",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.toSummary(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.order.OrderLine.getPrice()",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.toSummary(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.common.BaseEntity.getId()",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.toSummary(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.order.Order.getStatus()",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.toSummary(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.order.Order.getLines()",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderNotifier.notifyCreated(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.order.Order.getStatus()",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderNotifier.notifyCreated(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.order.OrderStatus.isTerminal()",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderNotifier.notifyCreated(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.util.Fmt.of(com.acme.shop.order.Order)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.util.Fmt.of(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.common.BaseEntity.getId()",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderDto.of(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.common.BaseEntity.getId()",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderDto.of(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.order.Order.getStatus()",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerController.get(java.lang.Long)",
+   "to": "com.acme.shop.customer.CustomerService.find(java.lang.Long)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerController.register(java.lang.String)",
+   "to": "com.acme.shop.customer.CustomerService.register(java.lang.String)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerServiceImpl.touch(java.lang.Long)",
+   "to": "com.acme.shop.customer.CustomerServiceImpl.find(java.lang.Long)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerServiceImpl.exists(java.lang.String)",
+   "to": "com.acme.shop.customer.CustomerRepository.findByEmail(java.lang.String)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.catalog.ProductService.require(java.lang.Long)",
+   "to": "com.acme.shop.common.AbstractCrudService.require(java.lang.Long)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.catalog.ProductService.bySku(java.lang.String)",
+   "to": "com.acme.shop.catalog.ProductRepository.findBySku(java.lang.String)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.common.AbstractCrudService.require(java.lang.Long)",
+   "to": "com.acme.shop.common.AbstractCrudService.repository()",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.common.AbstractCrudService.require(java.lang.Long)",
+   "to": "com.acme.shop.common.AbstractCrudService.label()",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.web.HomeController.orders()",
+   "to": "com.acme.shop.order.OrderService.recent()",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.jobs.ReportJob.nightly()",
+   "to": "com.acme.shop.order.OrderService.purge()",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.jobs.ReportJob.nightly()",
+   "to": "com.acme.shop.dao.StockDao.purge(int)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.jobs.OrderEventListener.onMessage(java.lang.String)",
+   "to": "com.acme.shop.order.OrderService.find(java.lang.Long)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.jobs.OrderEventListener.onSummary(com.acme.shop.order.OrderSummary)",
+   "to": "com.acme.shop.order.OrderService.countOpen()",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.jobs.StartupRunner.run(java.lang.String[])",
+   "to": "com.acme.shop.order.OrderService.countOpen()",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceTest.setUp()",
+   "to": "com.acme.shop.order.OrderServiceImpl..ctor(com.acme.shop.order.OrderRepository,com.acme.shop.customer.CustomerService)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceTest.findsOrder()",
+   "to": "com.acme.shop.order.OrderService.find(java.lang.Long)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceTest.listsByEmail()",
+   "to": "com.acme.shop.order.OrderRepository.findByCustomerEmail(java.lang.String)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceTest.listsByEmail()",
+   "to": "com.acme.shop.order.OrderService.byEmail(java.lang.String)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderControllerTest.getsOrder()",
+   "to": "com.acme.shop.order.OrderController..ctor(com.acme.shop.order.OrderService)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderControllerTest.getsOrder()",
+   "to": "com.acme.shop.order.OrderController.get(java.lang.Long)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderControllerTest.getsOrder()",
+   "to": "com.acme.shop.order.OrderService.find(java.lang.Long)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerServiceTest.registersCustomer()",
+   "to": "com.acme.shop.customer.CustomerService.register(java.lang.String)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerServiceImpl.find(java.lang.Long)",
+   "to": "org.springframework.data.repository.CrudRepository<com.acme.shop.customer.Customer, java.lang.Long>.findById(ID)",
+   "type": "calls",
+   "open": "OP-closed-decl"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerServiceImpl.register(java.lang.String)",
+   "to": "org.springframework.data.repository.CrudRepository<com.acme.shop.customer.Customer, java.lang.Long>.save(S)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerServiceImpl.touch(java.lang.Long)",
+   "to": "org.springframework.data.repository.CrudRepository<com.acme.shop.customer.Customer, java.lang.Long>.save(S)",
+   "type": "calls"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.find(java.lang.Long)",
+   "to": "org.springframework.data.jpa.repository.JpaRepository<com.acme.shop.order.Order, java.lang.Long>.findById(ID)",
+   "type": "calls",
+   "open": "OP-closed-decl"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.create(com.acme.shop.order.Order)",
+   "to": "org.springframework.data.jpa.repository.JpaRepository<com.acme.shop.order.Order, java.lang.Long>.save(S)",
+   "type": "calls",
+   "open": "OP-closed-decl"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.remove(java.lang.Long)",
+   "to": "org.springframework.data.jpa.repository.JpaRepository<com.acme.shop.order.Order, java.lang.Long>.deleteById(ID)",
+   "type": "calls",
+   "open": "OP-closed-decl"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.recent()",
+   "to": "org.springframework.data.jpa.repository.JpaRepository<com.acme.shop.order.Order, java.lang.Long>.findAll()",
+   "type": "calls",
+   "open": "OP-closed-decl"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.summaries()",
+   "to": "org.springframework.data.jpa.repository.JpaRepository<com.acme.shop.order.Order, java.lang.Long>.findAll()",
+   "type": "calls",
+   "open": "OP-closed-decl"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceTest.findsOrder()",
+   "to": "org.springframework.data.jpa.repository.JpaRepository<com.acme.shop.order.Order, java.lang.Long>.findById(ID)",
+   "type": "calls",
+   "open": "OP-closed-decl"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.find(java.lang.Long)",
+   "to": "com.acme.shop.order.OrderService.find(java.lang.Long)",
+   "type": "implements"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.find(java.lang.String)",
+   "to": "com.acme.shop.order.OrderService.find(java.lang.String)",
+   "type": "implements"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.create(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.order.OrderService.create(com.acme.shop.order.Order)",
+   "type": "implements"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.remove(java.lang.Long)",
+   "to": "com.acme.shop.order.OrderService.remove(java.lang.Long)",
+   "type": "implements"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.byEmail(java.lang.String)",
+   "to": "com.acme.shop.order.OrderService.byEmail(java.lang.String)",
+   "type": "implements"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.byEmailNative(java.lang.String)",
+   "to": "com.acme.shop.order.OrderService.byEmailNative(java.lang.String)",
+   "type": "implements"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.open()",
+   "to": "com.acme.shop.order.OrderService.open()",
+   "type": "implements"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.countOpen()",
+   "to": "com.acme.shop.order.OrderService.countOpen()",
+   "type": "implements"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.purge()",
+   "to": "com.acme.shop.order.OrderService.purge()",
+   "type": "implements"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.recent()",
+   "to": "com.acme.shop.order.OrderService.recent()",
+   "type": "implements"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.totalOf(java.lang.Long)",
+   "to": "com.acme.shop.order.OrderService.totalOf(java.lang.Long)",
+   "type": "implements"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.close(java.lang.Long)",
+   "to": "com.acme.shop.order.OrderService.close(java.lang.Long)",
+   "type": "implements"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.describe(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.order.OrderService.describe(com.acme.shop.order.Order)",
+   "type": "implements"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.summaries()",
+   "to": "com.acme.shop.order.OrderService.summaries()",
+   "type": "implements"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.broadcast()",
+   "to": "com.acme.shop.order.OrderService.broadcast()",
+   "type": "implements"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerServiceImpl.find(java.lang.Long)",
+   "to": "com.acme.shop.customer.CustomerService.find(java.lang.Long)",
+   "type": "implements"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerServiceImpl.register(java.lang.String)",
+   "to": "com.acme.shop.customer.CustomerService.register(java.lang.String)",
+   "type": "implements"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerServiceImpl.touch(java.lang.Long)",
+   "to": "com.acme.shop.customer.CustomerService.touch(java.lang.Long)",
+   "type": "implements"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerServiceImpl.exists(java.lang.String)",
+   "to": "com.acme.shop.customer.CustomerService.exists(java.lang.String)",
+   "type": "implements"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerController.get(java.lang.Long)",
+   "to": "com.acme.shop.customer.CustomerApi.get(java.lang.Long)",
+   "type": "implements"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerController.register(java.lang.String)",
+   "to": "com.acme.shop.customer.CustomerApi.register(java.lang.String)",
+   "type": "implements"
+  },
+  {
+   "from": "com.acme.shop.catalog.ProductService.repository()",
+   "to": "com.acme.shop.common.AbstractCrudService.repository()",
+   "type": "implements"
+  },
+  {
+   "from": "com.acme.shop.catalog.ProductService.label()",
+   "to": "com.acme.shop.common.AbstractCrudService.label()",
+   "type": "implements"
+  },
+  {
+   "from": "com.acme.shop.catalog.ProductService.require(java.lang.Long)",
+   "to": "com.acme.shop.common.AbstractCrudService.require(java.lang.Long)",
+   "type": "implements"
+  },
+  {
+   "from": "com.acme.shop.order.OrderRepository.findByCustomerEmail(java.lang.String)",
+   "to": "table:orders",
+   "type": "reads"
+  },
+  {
+   "from": "com.acme.shop.order.OrderRepository.countByStatus(com.acme.shop.order.OrderStatus)",
+   "to": "table:orders",
+   "type": "reads"
+  },
+  {
+   "from": "com.acme.shop.order.OrderRepository.deleteByStatus(com.acme.shop.order.OrderStatus)",
+   "to": "table:orders",
+   "type": "writes"
+  },
+  {
+   "from": "com.acme.shop.order.OrderRepository.findOpen(com.acme.shop.order.OrderStatus)",
+   "to": "table:orders",
+   "type": "reads"
+  },
+  {
+   "from": "com.acme.shop.order.OrderRepository.updateStatus(java.lang.Long,com.acme.shop.order.OrderStatus)",
+   "to": "table:orders",
+   "type": "writes"
+  },
+  {
+   "from": "com.acme.shop.order.OrderRepository.nativeByEmail(java.lang.String)",
+   "to": "table:orders",
+   "type": "reads"
+  },
+  {
+   "from": "com.acme.shop.order.OrderRepository.nativeByEmail(java.lang.String)",
+   "to": "table:customers",
+   "type": "reads"
+  },
+  {
+   "from": "com.acme.shop.order.OrderRepository.calcTotal(java.lang.Long)",
+   "to": "db:proc:calc_order_total",
+   "type": "executes"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerRepository.findByEmail(java.lang.String)",
+   "to": "table:customers",
+   "type": "reads"
+  },
+  {
+   "from": "com.acme.shop.catalog.ProductRepository.findBySku(java.lang.String)",
+   "to": "table:products",
+   "type": "reads"
+  },
+  {
+   "from": "org.springframework.data.repository.CrudRepository<com.acme.shop.customer.Customer, java.lang.Long>.save(S)",
+   "to": "table:customers",
+   "type": "writes"
+  },
+  {
+   "from": "org.springframework.data.repository.CrudRepository<com.acme.shop.customer.Customer, java.lang.Long>.findById(ID)",
+   "to": "table:customers",
+   "type": "reads",
+   "open": "OP-closed-decl"
+  },
+  {
+   "from": "org.springframework.data.jpa.repository.JpaRepository<com.acme.shop.order.Order, java.lang.Long>.save(S)",
+   "to": "table:orders",
+   "type": "writes",
+   "open": "OP-closed-decl"
+  },
+  {
+   "from": "org.springframework.data.jpa.repository.JpaRepository<com.acme.shop.order.Order, java.lang.Long>.findById(ID)",
+   "to": "table:orders",
+   "type": "reads",
+   "open": "OP-closed-decl"
+  },
+  {
+   "from": "org.springframework.data.jpa.repository.JpaRepository<com.acme.shop.order.Order, java.lang.Long>.deleteById(ID)",
+   "to": "table:orders",
+   "type": "writes",
+   "open": "OP-closed-decl"
+  },
+  {
+   "from": "org.springframework.data.jpa.repository.JpaRepository<com.acme.shop.order.Order, java.lang.Long>.findAll()",
+   "to": "table:orders",
+   "type": "reads",
+   "open": "OP-closed-decl"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao.countOrders(java.lang.String)",
+   "to": "table:orders",
+   "type": "reads"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao.customerByEmail(java.lang.String)",
+   "to": "table:customers",
+   "type": "reads",
+   "open": "OP-const-sql"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao.orderOwners()",
+   "to": "table:orders",
+   "type": "reads"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao.orderOwners()",
+   "to": "table:customers",
+   "type": "reads"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao.addLine(java.lang.Long,java.lang.Long)",
+   "to": "table:OrderLine",
+   "type": "writes"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao.closeOrder(java.lang.Long)",
+   "to": "table:orders",
+   "type": "writes"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao.audit(java.lang.String)",
+   "to": "table:audit_log",
+   "type": "writes",
+   "open": "OP-sql-only-table"
+  },
+  {
+   "from": "com.acme.shop.dao.LegacyOrderDao.save(com.acme.shop.order.Order)",
+   "to": "table:orders",
+   "type": "writes"
+  },
+  {
+   "from": "com.acme.shop.dao.LegacyOrderDao.load(java.lang.Long)",
+   "to": "table:orders",
+   "type": "reads"
+  },
+  {
+   "from": "com.acme.shop.dao.LegacyOrderDao.customers()",
+   "to": "table:customers",
+   "type": "reads"
+  },
+  {
+   "from": "com.acme.shop.dao.LegacyOrderDao.activeProducts()",
+   "to": "table:products",
+   "type": "reads"
+  },
+  {
+   "from": "com.acme.shop.dao.LegacyOrderDao.addNote(com.acme.shop.customer.LegacyCustomerNote)",
+   "to": "table:customer_notes",
+   "type": "writes"
+  },
+  {
+   "from": "com.acme.shop.dao.StockDao.purge(int)",
+   "to": "db:proc:purge_stock",
+   "type": "executes"
+  },
+  {
+   "from": "com.acme.shop.dao.StockDao.recalc(java.lang.Long)",
+   "to": "db:proc:recalc_stock",
+   "type": "executes"
+  },
+  {
+   "from": "com.acme.shop.order.Order",
+   "to": "table:orders",
+   "type": "references"
+  },
+  {
+   "from": "com.acme.shop.order.OrderLine",
+   "to": "table:OrderLine",
+   "type": "references"
+  },
+  {
+   "from": "com.acme.shop.customer.Customer",
+   "to": "table:customers",
+   "type": "references"
+  },
+  {
+   "from": "com.acme.shop.catalog.Product",
+   "to": "table:products",
+   "type": "references"
+  },
+  {
+   "from": "com.acme.shop.catalog.Category",
+   "to": "table:categories",
+   "type": "references"
+  },
+  {
+   "from": "com.acme.shop.customer.LegacyCustomerNote",
+   "to": "table:customer_notes",
+   "type": "references"
+  },
+  {
+   "from": "table:orders",
+   "to": "table:customers",
+   "type": "joins",
+   "open": "OP-joins"
+  },
+  {
+   "from": "table:OrderLine",
+   "to": "table:orders",
+   "type": "joins",
+   "open": "OP-joins"
+  },
+  {
+   "from": "table:OrderLine",
+   "to": "table:products",
+   "type": "joins",
+   "open": "OP-joins"
+  },
+  {
+   "from": "db:proc:calc_order_total",
+   "to": "table:OrderLine",
+   "type": "reads",
+   "open": "OP-proc-tables"
+  },
+  {
+   "from": "db:proc:calc_order_total",
+   "to": "table:orders",
+   "type": "writes",
+   "open": "OP-proc-tables"
+  },
+  {
+   "from": "db:proc:purge_stock",
+   "to": "table:products",
+   "type": "writes",
+   "open": "OP-proc-tables"
+  },
+  {
+   "from": "db:proc:recalc_stock",
+   "to": "table:OrderLine",
+   "type": "reads",
+   "open": "OP-proc-tables"
+  },
+  {
+   "from": "db:proc:recalc_stock",
+   "to": "table:products",
+   "type": "writes",
+   "open": "OP-proc-tables"
+  }
+ ],
+ "forbiddenEdges": [
+  {
+   "from": "com.acme.shop.order.OrderController.get(java.lang.Long)",
+   "to": "com.acme.shop.order.OrderServiceImpl.find(java.lang.Long)",
+   "type": "calls",
+   "why": "Call goes to the interface method, never to the implementation"
+  },
+  {
+   "from": "com.acme.shop.order.OrderController.getByRef(java.lang.String)",
+   "to": "com.acme.shop.order.OrderService.find(java.lang.Long)",
+   "type": "calls",
+   "why": "Wrong overload: the argument is a String"
+  },
+  {
+   "from": "com.acme.shop.order.OrderController.get(java.lang.Long)",
+   "to": "com.acme.shop.order.OrderService.find(java.lang.String)",
+   "type": "calls",
+   "why": "Wrong overload: the argument is a Long"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.find(java.lang.Long)",
+   "to": "com.acme.shop.order.OrderServiceImpl.find(java.lang.String)",
+   "type": "calls",
+   "why": "Wrong overload: find(Long) never calls find(String)"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.find(java.lang.String)",
+   "to": "com.acme.shop.order.OrderService.find(java.lang.String)",
+   "type": "calls",
+   "why": "Self call goes to the Long overload only"
+  },
+  {
+   "from": "com.acme.shop.order.OrderNotifier.notifyCreated(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.util.Fmt.of(com.acme.shop.customer.Customer)",
+   "type": "calls",
+   "why": "Wrong overload: only of(Order) is called"
+  },
+  {
+   "from": "com.acme.shop.order.OrderNotifier.notifyCreated(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.util.Fmt.of(int)",
+   "type": "calls",
+   "why": "Wrong overload: only of(Order) is called"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerController.get(java.lang.Long)",
+   "to": "com.acme.shop.customer.CustomerServiceImpl.find(java.lang.Long)",
+   "type": "calls",
+   "why": "Interface call must not jump to the implementation"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerController.register(java.lang.String)",
+   "to": "com.acme.shop.customer.CustomerServiceImpl.register(java.lang.String)",
+   "type": "calls",
+   "why": "Interface call must not jump to the implementation"
+  },
+  {
+   "from": "com.acme.shop.jobs.ReportJob.nightly()",
+   "to": "com.acme.shop.order.OrderServiceImpl.purge()",
+   "type": "calls",
+   "why": "Interface call must not jump to the implementation"
+  },
+  {
+   "from": "com.acme.shop.jobs.OrderEventListener.onMessage(java.lang.String)",
+   "to": "com.acme.shop.order.OrderServiceImpl.find(java.lang.Long)",
+   "type": "calls",
+   "why": "Interface call must not jump to the implementation"
+  },
+  {
+   "from": "com.acme.shop.jobs.StartupRunner.run(java.lang.String[])",
+   "to": "com.acme.shop.order.OrderServiceImpl.countOpen()",
+   "type": "calls",
+   "why": "Interface call must not jump to the implementation"
+  },
+  {
+   "from": "com.acme.shop.web.HomeController.orders()",
+   "to": "com.acme.shop.order.OrderServiceImpl.recent()",
+   "type": "calls",
+   "why": "Interface call must not jump to the implementation"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.create(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.customer.CustomerServiceImpl.touch(java.lang.Long)",
+   "type": "calls",
+   "why": "Interface call must not jump to the implementation"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceTest.findsOrder()",
+   "to": "com.acme.shop.order.OrderServiceImpl.find(java.lang.Long)",
+   "type": "calls",
+   "why": "Variable type is the interface OrderService"
+  },
+  {
+   "from": "com.acme.shop.order.OrderService.find(java.lang.Long)",
+   "to": "com.acme.shop.order.OrderServiceImpl.find(java.lang.Long)",
+   "type": "implements",
+   "why": "Direction: the implementation points to the interface"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.find(java.lang.String)",
+   "to": "com.acme.shop.order.OrderService.find(java.lang.Long)",
+   "type": "implements",
+   "why": "Wrong overload"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.find(java.lang.Long)",
+   "to": "com.acme.shop.order.OrderService.find(java.lang.String)",
+   "type": "implements",
+   "why": "Wrong overload"
+  },
+  {
+   "from": "com.acme.shop.order.OrderRepository.findOpen(com.acme.shop.order.OrderStatus)",
+   "to": "table:customers",
+   "type": "reads",
+   "why": "JPQL names only entity Order"
+  },
+  {
+   "from": "com.acme.shop.order.OrderRepository.countByStatus(com.acme.shop.order.OrderStatus)",
+   "to": "table:products",
+   "type": "reads",
+   "why": "Repository of one entity must not read the table of another"
+  },
+  {
+   "from": "com.acme.shop.order.OrderRepository.findByCustomerEmail(java.lang.String)",
+   "to": "table:products",
+   "type": "reads",
+   "why": "Repository of one entity must not read the table of another"
+  },
+  {
+   "from": "com.acme.shop.order.OrderRepository.calcTotal(java.lang.Long)",
+   "to": "table:orders",
+   "type": "writes",
+   "why": "A procedure call has no direct table edge; the procedure node carries it"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerRepository.findByEmail(java.lang.String)",
+   "to": "table:orders",
+   "type": "reads",
+   "why": "Repository of one entity must not read the table of another"
+  },
+  {
+   "from": "com.acme.shop.catalog.ProductRepository.findBySku(java.lang.String)",
+   "to": "table:orders",
+   "type": "reads",
+   "why": "Repository of one entity must not read the table of another"
+  },
+  {
+   "from": "org.springframework.data.repository.CrudRepository<com.acme.shop.customer.Customer, java.lang.Long>.save(S)",
+   "to": "table:orders",
+   "type": "writes",
+   "why": "Closed generic node only touches its own entity table"
+  },
+  {
+   "from": "org.springframework.data.repository.CrudRepository<com.acme.shop.customer.Customer, java.lang.Long>.findById(ID)",
+   "to": "table:orders",
+   "type": "reads",
+   "why": "Closed generic node only touches its own entity table"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao.dump(java.lang.String)",
+   "to": "table:orders",
+   "type": "reads",
+   "why": "Dynamic SQL built from a variable gives no table edge"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao.dump(java.lang.String)",
+   "to": "table:orders",
+   "type": "writes",
+   "why": "Dynamic SQL built from a variable gives no table edge"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao.dump(java.lang.String)",
+   "to": "table:customers",
+   "type": "reads",
+   "why": "Dynamic SQL built from a variable gives no table edge"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao.dump(java.lang.String)",
+   "to": "table:customers",
+   "type": "writes",
+   "why": "Dynamic SQL built from a variable gives no table edge"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao.dump(java.lang.String)",
+   "to": "table:products",
+   "type": "reads",
+   "why": "Dynamic SQL built from a variable gives no table edge"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao.dump(java.lang.String)",
+   "to": "table:products",
+   "type": "writes",
+   "why": "Dynamic SQL built from a variable gives no table edge"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao.dump(java.lang.String)",
+   "to": "table:OrderLine",
+   "type": "reads",
+   "why": "Dynamic SQL built from a variable gives no table edge"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao.dump(java.lang.String)",
+   "to": "table:OrderLine",
+   "type": "writes",
+   "why": "Dynamic SQL built from a variable gives no table edge"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao.dump(java.lang.String)",
+   "to": "table:audit_log",
+   "type": "reads",
+   "why": "Dynamic SQL built from a variable gives no table edge"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao.dump(java.lang.String)",
+   "to": "table:audit_log",
+   "type": "writes",
+   "why": "Dynamic SQL built from a variable gives no table edge"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao.countOrders(java.lang.String)",
+   "to": "table:customers",
+   "type": "reads",
+   "why": "The literal names only table orders"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao.addLine(java.lang.Long,java.lang.Long)",
+   "to": "table:orders",
+   "type": "writes",
+   "why": "The literal inserts into order_line only"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao.addLine(java.lang.Long,java.lang.Long)",
+   "to": "table:orders",
+   "type": "reads",
+   "why": "The literal inserts into order_line only"
+  },
+  {
+   "from": "com.acme.shop.dao.ReportDao.audit(java.lang.String)",
+   "to": "table:orders",
+   "type": "writes",
+   "why": "The literal inserts into audit_log only"
+  },
+  {
+   "from": "com.acme.shop.dao.LegacyOrderDao.save(com.acme.shop.order.Order)",
+   "to": "table:customers",
+   "type": "writes",
+   "why": "persist(order) touches the Order table only"
+  },
+  {
+   "from": "com.acme.shop.dao.LegacyOrderDao.addNote(com.acme.shop.customer.LegacyCustomerNote)",
+   "to": "table:orders",
+   "type": "writes",
+   "why": "persist(note) touches customer_notes only"
+  },
+  {
+   "from": "com.acme.shop.dao.StockDao.purge(int)",
+   "to": "table:products",
+   "type": "writes",
+   "why": "A procedure call has no direct table edge; the procedure node carries it"
+  },
+  {
+   "from": "com.acme.shop.dao.StockDao.recalc(java.lang.Long)",
+   "to": "table:products",
+   "type": "writes",
+   "why": "A procedure call has no direct table edge; the procedure node carries it"
+  },
+  {
+   "from": "com.acme.shop.order.OrderDto.of(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.order.OrderDto.setId(java.lang.Long)",
+   "type": "calls",
+   "why": "Lombok member: no node, no edge"
+  },
+  {
+   "from": "com.acme.shop.order.OrderControllerTest.getsOrder()",
+   "to": "com.acme.shop.order.OrderDto.getId()",
+   "type": "calls",
+   "why": "Lombok getter: no node, no edge"
+  },
+  {
+   "from": "com.acme.shop.util.Fmt.of(com.acme.shop.customer.Customer)",
+   "to": "com.acme.shop.customer.Customer.getEmail()",
+   "type": "calls",
+   "why": "Lombok getter: no node, no edge"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerServiceImpl.register(java.lang.String)",
+   "to": "com.acme.shop.customer.Customer.setEmail(java.lang.String)",
+   "type": "calls",
+   "why": "Lombok setter: no node, no edge"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerServiceImpl.touch(java.lang.Long)",
+   "to": "com.acme.shop.customer.Customer.setLastSeen(java.time.Instant)",
+   "type": "calls",
+   "why": "Lombok setter: no node, no edge"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerServiceTest.registersCustomer()",
+   "to": "com.acme.shop.customer.CustomerServiceImpl..ctor(com.acme.shop.customer.CustomerRepository)",
+   "type": "calls",
+   "why": "Lombok constructor: no node, no edge"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.find(java.lang.String)",
+   "to": "java.lang.Long.valueOf(java.lang.String)",
+   "type": "calls",
+   "why": "JDK call: no edge"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerServiceImpl.touch(java.lang.Long)",
+   "to": "java.time.Instant.now()",
+   "type": "calls",
+   "why": "JDK call: no edge"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.describe(com.acme.shop.order.Order)",
+   "to": "java.lang.Runnable.run()",
+   "type": "calls",
+   "why": "JDK call: no edge"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.describe(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.order.OrderServiceImpl.run()",
+   "type": "calls",
+   "why": "The anonymous class has no node; its calls belong to describe"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.broadcast()",
+   "to": "java.lang.Iterable.forEach(java.util.function.Consumer)",
+   "type": "calls",
+   "why": "JDK call: no edge"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl.describe(com.acme.shop.order.Order)",
+   "to": "com.acme.shop.order.OrderServiceImpl.Totals.add(java.math.BigDecimal)",
+   "type": "calls",
+   "why": "describe never uses Totals"
+  },
+  {
+   "from": "com.acme.shop.order.OrderServiceImpl",
+   "to": "com.acme.shop.order.OrderServiceImpl.Totals.add(java.math.BigDecimal)",
+   "type": "contains",
+   "why": "A nested member belongs to the nested type, not to the outer type"
+  },
+  {
+   "from": "com.acme.shop.order.Order",
+   "to": "table:Order",
+   "type": "references",
+   "why": "Table name is the @Table value orders"
+  },
+  {
+   "from": "com.acme.shop.common.Address",
+   "to": "table:Address",
+   "type": "references",
+   "why": "An @Embeddable has no table"
+  },
+  {
+   "from": "com.acme.shop.common.BaseEntity",
+   "to": "table:BaseEntity",
+   "type": "references",
+   "why": "A @MappedSuperclass has no table"
+  },
+  {
+   "from": "com.acme.shop.catalog.Category",
+   "to": "table:Category",
+   "type": "references",
+   "why": "Table name is the @Table value categories"
+  },
+  {
+   "from": "com.acme.shop.customer.LegacyCustomerNote",
+   "to": "table:LegacyCustomerNote",
+   "type": "references",
+   "why": "Table name is the @Table value customer_notes"
+  },
+  {
+   "from": "com.acme.shop.order.OrderLine",
+   "to": "table:order_line",
+   "type": "references",
+   "why": "Without @Table the table id is the entity name OrderLine"
+  },
+  {
+   "from": "com.acme.shop.customer.CustomerController.get(java.lang.Long)",
+   "to": "com.acme.shop.customer.CustomerApi.get(java.lang.Long)",
+   "type": "calls",
+   "why": "implements edge only; no calls edge to the own interface"
+  },
+  {
+   "from": "com.acme.shop.order.OrderStatus.OPEN",
+   "to": "com.acme.shop.order.OrderStatus",
+   "type": "contains",
+   "why": "Direction: Enum contains EnumMember"
+  }
+ ],
+ "forbiddenNodes": [
+  {
+   "id": "table:Order",
+   "why": "Table name is the @Table value orders, not the entity name"
+  },
+  {
+   "id": "table:Orders",
+   "why": "Table node name is written as in @Table"
+  },
+  {
+   "id": "table:Address",
+   "why": "@Embeddable has no table"
+  },
+  {
+   "id": "table:BaseEntity",
+   "why": "@MappedSuperclass has no table"
+  },
+  {
+   "id": "table:Category",
+   "why": "Table name is the @Table value categories"
+  },
+  {
+   "id": "table:Customer",
+   "why": "Table name is the @Table value customers"
+  },
+  {
+   "id": "table:LegacyCustomerNote",
+   "why": "Table name is the @Table value customer_notes"
+  },
+  {
+   "id": "table:order_line",
+   "why": "Without @Table the table id is the entity name OrderLine"
+  },
+  {
+   "id": "table:OrderDto",
+   "why": "A DTO has no table"
+  },
+  {
+   "id": "table:OrderSummary",
+   "why": "A record DTO has no table"
+  },
+  {
+   "id": "com.acme.shop.order.OrderDto.getId()",
+   "why": "Lombok member: not in source"
+  },
+  {
+   "id": "com.acme.shop.order.OrderDto.setId(java.lang.Long)",
+   "why": "Lombok member: not in source"
+  },
+  {
+   "id": "com.acme.shop.customer.Customer.getEmail()",
+   "why": "Lombok member: not in source"
+  },
+  {
+   "id": "com.acme.shop.customer.Customer.setEmail(java.lang.String)",
+   "why": "Lombok member: not in source"
+  },
+  {
+   "id": "com.acme.shop.customer.Customer.setLastSeen(java.time.Instant)",
+   "why": "Lombok member: not in source"
+  },
+  {
+   "id": "com.acme.shop.customer.CustomerServiceImpl..ctor(com.acme.shop.customer.CustomerRepository)",
+   "why": "Lombok constructor: not in source"
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.run()",
+   "why": "Anonymous classes get no node"
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.1",
+   "why": "Anonymous classes get no node"
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.1.run()",
+   "why": "Anonymous classes get no node"
+  },
+  {
+   "id": "com.acme.shop.order.OrderDto..ctor()",
+   "why": "No constructor is declared in source",
+   "open": "OP-implicit-ctor"
+  },
+  {
+   "id": "com.acme.shop.order.OrderSummary..ctor(java.lang.Long,java.lang.String,java.math.BigDecimal)",
+   "why": "The canonical record constructor is not declared in source",
+   "open": "OP-implicit-ctor"
+  },
+  {
+   "id": "com.acme.shop.order.OrderServiceImpl.Totals..ctor()",
+   "why": "No constructor is declared in source",
+   "open": "OP-implicit-ctor"
+  },
+  {
+   "id": "db:proc:dump",
+   "why": "No procedure of this name exists"
+  }
+ ],
+ "forbiddenNodePrefixes": [
+  "java.",
+  "javax.",
+  "jakarta.",
+  "org.junit.",
+  "org.mockito.",
+  "lombok.",
+  "org.springframework.data.jpa.repository.JpaRepository<T"
+ ],
+ "notes": [
+  "A node field that is absent from an expected node is not checked. A field with the value null must be null.",
+  "Items with an \"open\" tag test a point that DESIGN.md does not define. FixtureGoldenTest reports them in their own group and fails on them only with -Dgolden.open=true.",
+  "Method nodes in the expected file avoid parameter types that come from Spring or from type variables, because DESIGN.md does not say how to write them without jars (see README open points).",
+  "Reads/writes edges from a Spring Data method to its table follow the method name prefix (find/count/exists/get/read = reads; delete/remove/save = writes). DESIGN.md says only \"Method -> Table\"."
+ ]
+}

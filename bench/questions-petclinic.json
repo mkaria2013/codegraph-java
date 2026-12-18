@@ -1,0 +1,237 @@
+{
+  "project": "petclinic",
+  "ref": "default branch, commit 3be767b4d6ebde5e331302c546d31a3e6884737c",
+  "note": "Ground truth taken by reading the source. Paths are relative to the project root. P = src/main/java/org/springframework/samples/petclinic. Line numbers are 1-based and belong to this commit.",
+  "questions": [
+    {
+      "id": "pc-01",
+      "question": "Which production methods call OwnerRepository.findById?",
+      "tool": "get_callers",
+      "expected": [
+        {
+          "fact": "OwnerController.findOwner calls owners.findById",
+          "file": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+          "line": 67,
+          "evidence": ": this.owners.findById(ownerId)"
+        },
+        {
+          "fact": "OwnerController.showOwner calls owners.findById",
+          "file": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+          "line": 182,
+          "evidence": "Optional<Owner> optionalOwner = this.owners.findById(ownerId);"
+        },
+        {
+          "fact": "PetController.findOwner calls owners.findById",
+          "file": "src/main/java/org/springframework/samples/petclinic/owner/PetController.java",
+          "line": 69,
+          "evidence": "Optional<Owner> optionalOwner = this.owners.findById(ownerId);"
+        },
+        {
+          "fact": "PetController.findPet calls owners.findById",
+          "file": "src/main/java/org/springframework/samples/petclinic/owner/PetController.java",
+          "line": 83,
+          "evidence": "Optional<Owner> optionalOwner = this.owners.findById(ownerId);"
+        },
+        {
+          "fact": "VisitController.loadPetWithVisit calls owners.findById",
+          "file": "src/main/java/org/springframework/samples/petclinic/owner/VisitController.java",
+          "line": 66,
+          "evidence": "Optional<Owner> optionalOwner = owners.findById(ownerId);"
+        }
+      ],
+      "notes": "Exactly 5 production callers. findById is inherited from JpaRepository<Owner,Integer>, so the graph needs the closed generic repository node. ClinicServiceTests also calls it (lines 100, 131, 141, 160, 176, 188, 199): those are Test layer."
+    },
+    {
+      "id": "pc-02",
+      "question": "Which database table does the Owner entity map to?",
+      "tool": "get_db_footprint / find_method",
+      "expected": [
+        {
+          "fact": "Owner maps to table owners",
+          "file": "src/main/java/org/springframework/samples/petclinic/owner/Owner.java",
+          "line": 49,
+          "evidence": "@Table(name = \"owners\")"
+        }
+      ],
+      "notes": "Other tables: Pet -> pets (Pet.java:45), Visit -> visits (Visit.java:36), Vet -> vets (Vet.java:44), PetType -> types (PetType.java:27), Specialty -> specialties (Specialty.java:29). Join table vet_specialties is in Vet.java:48."
+    },
+    {
+      "id": "pc-03",
+      "question": "Which tests cover VetController?",
+      "tool": "get_callers / get_feature_stack",
+      "expected": [
+        {
+          "fact": "VetControllerTests is a @WebMvcTest for VetController",
+          "file": "src/test/java/org/springframework/samples/petclinic/vet/VetControllerTests.java",
+          "line": 45,
+          "evidence": "@WebMvcTest(VetController.class)"
+        },
+        {
+          "fact": "VetControllerTests mocks VetRepository",
+          "file": "src/test/java/org/springframework/samples/petclinic/vet/VetControllerTests.java",
+          "line": 54,
+          "evidence": "private VetRepository vets;"
+        }
+      ],
+      "notes": "VetTests (vet/VetTests.java:26) tests the Vet entity, not the controller. ClinicServiceTests.java:208 calls vets.findAll() on the repository, not on the controller."
+    },
+    {
+      "id": "pc-04",
+      "question": "What is the route of PetController.initCreationForm?",
+      "tool": "find_method",
+      "expected": [
+        {
+          "fact": "Class path /owners/{ownerId}",
+          "file": "src/main/java/org/springframework/samples/petclinic/owner/PetController.java",
+          "line": 48,
+          "evidence": "@RequestMapping(\"/owners/{ownerId}\")"
+        },
+        {
+          "fact": "Method path /pets/new, so the route is /owners/{ownerId}/pets/new (GET)",
+          "file": "src/main/java/org/springframework/samples/petclinic/owner/PetController.java",
+          "line": 100,
+          "evidence": "@GetMapping(\"/pets/new\")"
+        }
+      ],
+      "notes": "The method is declared at line 101. POST of the same path is processCreationForm (line 107-108)."
+    },
+    {
+      "id": "pc-05",
+      "question": "Which methods write to the owners table (save or saveAndFlush on OwnerRepository)?",
+      "tool": "get_callers on the table / get_db_footprint",
+      "expected": [
+        {
+          "fact": "OwnerController.processCreationForm calls owners.save",
+          "file": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+          "line": 84,
+          "evidence": "this.owners.save(owner);"
+        },
+        {
+          "fact": "OwnerController.processUpdateOwnerForm calls owners.save",
+          "file": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+          "line": 169,
+          "evidence": "this.owners.save(owner);"
+        },
+        {
+          "fact": "PetController.processCreationForm calls owners.saveAndFlush",
+          "file": "src/main/java/org/springframework/samples/petclinic/owner/PetController.java",
+          "line": 126,
+          "evidence": "this.owners.saveAndFlush(owner);"
+        },
+        {
+          "fact": "PetController.updatePetDetails calls owners.saveAndFlush; processUpdateForm calls updatePetDetails at line 168",
+          "file": "src/main/java/org/springframework/samples/petclinic/owner/PetController.java",
+          "line": 199,
+          "evidence": "this.owners.saveAndFlush(owner);"
+        },
+        {
+          "fact": "VisitController.processNewVisitForm calls owners.save",
+          "file": "src/main/java/org/springframework/samples/petclinic/owner/VisitController.java",
+          "line": 109,
+          "evidence": "this.owners.save(owner);"
+        }
+      ],
+      "notes": "5 production write sites in 5 methods. Pets and visits are saved through the Owner aggregate (cascade ALL, Owner.java:67)."
+    },
+    {
+      "id": "pc-06",
+      "question": "Which table does VetRepository.findAll read, and who calls it?",
+      "tool": "get_db_footprint / get_callers",
+      "expected": [
+        {
+          "fact": "VetRepository<Vet,Integer> reads entity Vet, table vets",
+          "file": "src/main/java/org/springframework/samples/petclinic/vet/Vet.java",
+          "line": 44,
+          "evidence": "@Table(name = \"vets\")"
+        },
+        {
+          "fact": "VetController.findPaginated calls vetRepository.findAll(pageable)",
+          "file": "src/main/java/org/springframework/samples/petclinic/vet/VetController.java",
+          "line": 69,
+          "evidence": "return vetRepository.findAll(pageable);"
+        },
+        {
+          "fact": "VetController.showResourcesVetList calls vetRepository.findAll()",
+          "file": "src/main/java/org/springframework/samples/petclinic/vet/VetController.java",
+          "line": 77,
+          "evidence": "vets.getVetList().addAll(this.vetRepository.findAll());"
+        }
+      ],
+      "notes": "VetRepository extends the marker interface Repository<Vet,Integer> and declares two findAll methods (VetRepository.java:46 and line 56). Specialties come through Vet.specialties via join table vet_specialties (Vet.java:48)."
+    },
+    {
+      "id": "pc-07",
+      "question": "List the HTTP entry points (routes) of VetController.",
+      "tool": "find_method / get_feature_stack",
+      "expected": [
+        {
+          "fact": "showVetList is route /vets.html",
+          "file": "src/main/java/org/springframework/samples/petclinic/vet/VetController.java",
+          "line": 45,
+          "evidence": "@GetMapping(\"/vets.html\")"
+        },
+        {
+          "fact": "showResourcesVetList is route /vets",
+          "file": "src/main/java/org/springframework/samples/petclinic/vet/VetController.java",
+          "line": 72,
+          "evidence": "@GetMapping({ \"/vets\" })"
+        }
+      ],
+      "notes": "Exactly 2 routes. showResourcesVetList has @ResponseBody (line 73) but the class has @Controller (line 36), not @RestController."
+    },
+    {
+      "id": "pc-08",
+      "question": "Where is the custom JPQL query of the project and which method runs it?",
+      "tool": "find_method / get_db_footprint",
+      "expected": [
+        {
+          "fact": "PetTypeRepository.findPetTypes has @Query on PetType",
+          "file": "src/main/java/org/springframework/samples/petclinic/owner/PetTypeRepository.java",
+          "line": 36,
+          "evidence": "@Query(\"SELECT ptype FROM PetType ptype ORDER BY ptype.name\")"
+        }
+      ],
+      "notes": "Only 1 @Query in src/main. The query reads entity PetType, table types (PetType.java:27)."
+    },
+    {
+      "id": "pc-09",
+      "question": "Which methods call PetTypeRepository.findPetTypes?",
+      "tool": "get_callers",
+      "expected": [
+        {
+          "fact": "PetController.populatePetTypes calls types.findPetTypes",
+          "file": "src/main/java/org/springframework/samples/petclinic/owner/PetController.java",
+          "line": 64,
+          "evidence": "return this.types.findPetTypes();"
+        },
+        {
+          "fact": "PetTypeFormatter.parse calls types.findPetTypes",
+          "file": "src/main/java/org/springframework/samples/petclinic/owner/PetTypeFormatter.java",
+          "line": 53,
+          "evidence": "Collection<PetType> findPetTypes = this.types.findPetTypes();"
+        }
+      ],
+      "notes": "2 production callers. ClinicServiceTests calls it at lines 149 and 168 (Test layer)."
+    },
+    {
+      "id": "pc-10",
+      "question": "Which classes are JPA entities, and which classes are mapped superclasses?",
+      "tool": "find_method / get_feature_stack (layer Model)",
+      "expected": [
+        {
+          "fact": "Entities: Owner (owners), Pet (pets), Visit (visits), Vet (vets), PetType (types), Specialty (specialties) (@Entity also at Pet.java:44, Visit.java:35, Vet.java:43, PetType.java:26, Specialty.java:28)",
+          "file": "src/main/java/org/springframework/samples/petclinic/owner/Owner.java",
+          "line": 48,
+          "evidence": "@Entity"
+        },
+        {
+          "fact": "Mapped superclasses: BaseEntity, NamedEntity, Person (@MappedSuperclass also at NamedEntity.java:30, Person.java:28)",
+          "file": "src/main/java/org/springframework/samples/petclinic/model/BaseEntity.java",
+          "line": 32,
+          "evidence": "@MappedSuperclass"
+        }
+      ],
+      "notes": "Exactly 6 @Entity and 3 @MappedSuperclass types. Table nodes expected: owners, pets, visits, vets, types, specialties."
+    }
+  ]
+}

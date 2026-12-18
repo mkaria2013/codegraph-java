@@ -1,0 +1,340 @@
+{
+ "nodes": [
+  {
+   "id": "versions.Java8Style",
+   "kind": "Type",
+   "name": "Java8Style",
+   "cls": "versions.Java8Style",
+   "ns": "versions",
+   "file": "src/main/java/versions/Java8Style.java",
+   "line": 8
+  },
+  {
+   "id": "versions.Java8Style.Visitor",
+   "kind": "Type",
+   "name": "Visitor",
+   "cls": "versions.Java8Style.Visitor",
+   "ns": "versions",
+   "file": "src/main/java/versions/Java8Style.java",
+   "line": 9
+  },
+  {
+   "id": "versions.Java8Style.Visitor.visit(java.lang.String)",
+   "kind": "Method",
+   "name": "visit",
+   "cls": "versions.Java8Style.Visitor",
+   "ns": "versions",
+   "file": "src/main/java/versions/Java8Style.java",
+   "line": 10
+  },
+  {
+   "id": "versions.Java8Style.sortRaw(java.util.List)",
+   "kind": "Method",
+   "name": "sortRaw",
+   "cls": "versions.Java8Style",
+   "ns": "versions",
+   "file": "src/main/java/versions/Java8Style.java",
+   "line": 14
+  },
+  {
+   "id": "versions.Java8Style.walk(java.util.List<java.lang.String>,versions.Java8Style.Visitor)",
+   "kind": "Method",
+   "name": "walk",
+   "cls": "versions.Java8Style",
+   "ns": "versions",
+   "file": "src/main/java/versions/Java8Style.java",
+   "line": 25
+  },
+  {
+   "id": "versions.Java8Style.count(java.util.List<java.lang.String>)",
+   "kind": "Method",
+   "name": "count",
+   "cls": "versions.Java8Style",
+   "ns": "versions",
+   "file": "src/main/java/versions/Java8Style.java",
+   "line": 31
+  },
+  {
+   "id": "versions.Java17Features",
+   "kind": "Type",
+   "name": "Java17Features",
+   "cls": "versions.Java17Features",
+   "ns": "versions",
+   "file": "src/main/java/versions/Java17Features.java",
+   "line": 3
+  },
+  {
+   "id": "versions.Java17Features.Shape",
+   "kind": "Type",
+   "name": "Shape",
+   "cls": "versions.Java17Features.Shape",
+   "ns": "versions",
+   "file": "src/main/java/versions/Java17Features.java",
+   "line": 4
+  },
+  {
+   "id": "versions.Java17Features.Circle",
+   "kind": "Type",
+   "name": "Circle",
+   "cls": "versions.Java17Features.Circle",
+   "ns": "versions",
+   "file": "src/main/java/versions/Java17Features.java",
+   "line": 7
+  },
+  {
+   "id": "versions.Java17Features.Square",
+   "kind": "Type",
+   "name": "Square",
+   "cls": "versions.Java17Features.Square",
+   "ns": "versions",
+   "file": "src/main/java/versions/Java17Features.java",
+   "line": 10
+  },
+  {
+   "id": "versions.Java17Features.Circle.radius",
+   "kind": "Property",
+   "name": "radius",
+   "cls": "versions.Java17Features.Circle",
+   "ns": "versions",
+   "file": "src/main/java/versions/Java17Features.java",
+   "line": 7
+  },
+  {
+   "id": "versions.Java17Features.Square.side",
+   "kind": "Property",
+   "name": "side",
+   "cls": "versions.Java17Features.Square",
+   "ns": "versions",
+   "file": "src/main/java/versions/Java17Features.java",
+   "line": 10
+  },
+  {
+   "id": "versions.Java17Features.area(versions.Java17Features.Shape)",
+   "kind": "Method",
+   "name": "area",
+   "cls": "versions.Java17Features",
+   "ns": "versions",
+   "file": "src/main/java/versions/Java17Features.java",
+   "line": 13
+  },
+  {
+   "id": "versions.Java17Features.banner()",
+   "kind": "Method",
+   "name": "banner",
+   "cls": "versions.Java17Features",
+   "ns": "versions",
+   "file": "src/main/java/versions/Java17Features.java",
+   "line": 20
+  },
+  {
+   "id": "versions.Java17Features.describe(versions.Java17Features.Shape)",
+   "kind": "Method",
+   "name": "describe",
+   "cls": "versions.Java17Features",
+   "ns": "versions",
+   "file": "src/main/java/versions/Java17Features.java",
+   "line": 28
+  },
+  {
+   "id": "versions.Java21Features",
+   "kind": "Type",
+   "name": "Java21Features",
+   "cls": "versions.Java21Features",
+   "ns": "versions",
+   "file": "src/main/java/versions/Java21Features.java",
+   "line": 3
+  },
+  {
+   "id": "versions.Java21Features.Point",
+   "kind": "Type",
+   "name": "Point",
+   "cls": "versions.Java21Features.Point",
+   "ns": "versions",
+   "file": "src/main/java/versions/Java21Features.java",
+   "line": 4
+  },
+  {
+   "id": "versions.Java21Features.Line",
+   "kind": "Type",
+   "name": "Line",
+   "cls": "versions.Java21Features.Line",
+   "ns": "versions",
+   "file": "src/main/java/versions/Java21Features.java",
+   "line": 7
+  },
+  {
+   "id": "versions.Java21Features.sumCorners(java.lang.Object)",
+   "kind": "Method",
+   "name": "sumCorners",
+   "cls": "versions.Java21Features",
+   "ns": "versions",
+   "file": "src/main/java/versions/Java21Features.java",
+   "line": 10
+  },
+  {
+   "id": "versions.Java21Features.kind(java.lang.Object)",
+   "kind": "Method",
+   "name": "kind",
+   "cls": "versions.Java21Features",
+   "ns": "versions",
+   "file": "src/main/java/versions/Java21Features.java",
+   "line": 17
+  },
+  {
+   "id": "versions.Java21Features.report(java.lang.Object)",
+   "kind": "Method",
+   "name": "report",
+   "cls": "versions.Java21Features",
+   "ns": "versions",
+   "file": "src/main/java/versions/Java21Features.java",
+   "line": 27
+  }
+ ],
+ "edges": [
+  {
+   "from": "versions.Java8Style",
+   "to": "versions.Java8Style.Visitor",
+   "type": "contains"
+  },
+  {
+   "from": "versions.Java8Style.Visitor",
+   "to": "versions.Java8Style.Visitor.visit(java.lang.String)",
+   "type": "contains"
+  },
+  {
+   "from": "versions.Java8Style",
+   "to": "versions.Java8Style.sortRaw(java.util.List)",
+   "type": "contains"
+  },
+  {
+   "from": "versions.Java8Style",
+   "to": "versions.Java8Style.walk(java.util.List<java.lang.String>,versions.Java8Style.Visitor)",
+   "type": "contains"
+  },
+  {
+   "from": "versions.Java8Style",
+   "to": "versions.Java8Style.count(java.util.List<java.lang.String>)",
+   "type": "contains"
+  },
+  {
+   "from": "versions.Java17Features",
+   "to": "versions.Java17Features.Shape",
+   "type": "contains"
+  },
+  {
+   "from": "versions.Java17Features",
+   "to": "versions.Java17Features.Circle",
+   "type": "contains"
+  },
+  {
+   "from": "versions.Java17Features",
+   "to": "versions.Java17Features.Square",
+   "type": "contains"
+  },
+  {
+   "from": "versions.Java17Features.Circle",
+   "to": "versions.Java17Features.Circle.radius",
+   "type": "contains"
+  },
+  {
+   "from": "versions.Java17Features.Square",
+   "to": "versions.Java17Features.Square.side",
+   "type": "contains"
+  },
+  {
+   "from": "versions.Java17Features",
+   "to": "versions.Java17Features.area(versions.Java17Features.Shape)",
+   "type": "contains"
+  },
+  {
+   "from": "versions.Java17Features",
+   "to": "versions.Java17Features.banner()",
+   "type": "contains"
+  },
+  {
+   "from": "versions.Java17Features",
+   "to": "versions.Java17Features.describe(versions.Java17Features.Shape)",
+   "type": "contains"
+  },
+  {
+   "from": "versions.Java21Features",
+   "to": "versions.Java21Features.Point",
+   "type": "contains"
+  },
+  {
+   "from": "versions.Java21Features",
+   "to": "versions.Java21Features.Line",
+   "type": "contains"
+  },
+  {
+   "from": "versions.Java21Features",
+   "to": "versions.Java21Features.sumCorners(java.lang.Object)",
+   "type": "contains"
+  },
+  {
+   "from": "versions.Java21Features",
+   "to": "versions.Java21Features.kind(java.lang.Object)",
+   "type": "contains"
+  },
+  {
+   "from": "versions.Java21Features",
+   "to": "versions.Java21Features.report(java.lang.Object)",
+   "type": "contains"
+  },
+  {
+   "from": "versions.Java8Style.walk(java.util.List<java.lang.String>,versions.Java8Style.Visitor)",
+   "to": "versions.Java8Style.Visitor.visit(java.lang.String)",
+   "type": "calls"
+  },
+  {
+   "from": "versions.Java8Style.count(java.util.List<java.lang.String>)",
+   "to": "versions.Java8Style.walk(java.util.List<java.lang.String>,versions.Java8Style.Visitor)",
+   "type": "calls"
+  },
+  {
+   "from": "versions.Java17Features.describe(versions.Java17Features.Shape)",
+   "to": "versions.Java17Features.area(versions.Java17Features.Shape)",
+   "type": "calls"
+  },
+  {
+   "from": "versions.Java21Features.report(java.lang.Object)",
+   "to": "versions.Java21Features.kind(java.lang.Object)",
+   "type": "calls"
+  },
+  {
+   "from": "versions.Java21Features.report(java.lang.Object)",
+   "to": "versions.Java21Features.sumCorners(java.lang.Object)",
+   "type": "calls"
+  }
+ ],
+ "forbiddenEdges": [
+  {
+   "from": "versions.Java8Style.count(java.util.List<java.lang.String>)",
+   "to": "versions.Java8Style.Visitor.visit(java.lang.String)",
+   "type": "calls",
+   "why": "The call is in walk, not in count"
+  },
+  {
+   "from": "versions.Java17Features.area(versions.Java17Features.Shape)",
+   "to": "versions.Java17Features.describe(versions.Java17Features.Shape)",
+   "type": "calls",
+   "why": "Direction"
+  }
+ ],
+ "forbiddenNodes": [
+  {
+   "id": "versions.Java8Style.compare(java.lang.String,java.lang.String)",
+   "why": "Anonymous class method: no node"
+  },
+  {
+   "id": "versions.Java8Style.visit(java.lang.String)",
+   "why": "Anonymous class method: no node"
+  }
+ ],
+ "forbiddenNodePrefixes": [
+  "java."
+ ],
+ "notes": [
+  "Every file must parse. Record accessor calls (c.radius()) have no node and are not listed."
+ ]
+}

@@ -1,0 +1,309 @@
+{
+  "project": "fineract",
+  "ref": "tag 1.16.1, commit c643dab306fe29798951591ce825fd5e5272923e",
+  "note": "Ground truth taken by reading the source. Paths are relative to the project root. Line numbers are 1-based and belong to this commit. The JAX-RS application path (/fineract-provider/api) is not in the source annotations, so the graph route starts at /v1/....",
+  "questions": [
+    {
+      "id": "fi-01",
+      "question": "What is the route of ClientsApiResource.retrieveOne(Long clientId)?",
+      "tool": "find_method",
+      "expected": [
+        {
+          "fact": "Class path is /v1/clients",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/client/api/ClientsApiResource.java",
+          "line": 81,
+          "evidence": "@Path(\"/v1/clients\")"
+        },
+        {
+          "fact": "Method path {clientId}, GET, so the route is /v1/clients/{clientId}",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/client/api/ClientsApiResource.java",
+          "line": 161,
+          "evidence": "@Path(\"{clientId}\")  (method retrieveOne at line 167)"
+        }
+      ],
+      "notes": "There is a second overload retrieveOne(String externalId) at line 332 with route /v1/clients/external-id/{externalId} (@Path at line 325). Both have the same name; the signature differs."
+    },
+    {
+      "id": "fi-02",
+      "question": "Which HTTP routes does ClientsApiResource expose for create, update and delete of a client?",
+      "tool": "find_method / get_feature_stack",
+      "expected": [
+        {
+          "fact": "create: POST /v1/clients (no method @Path) (@POST at line 173)",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/client/api/ClientsApiResource.java",
+          "line": 184,
+          "evidence": "public String create(@Parameter(hidden = true) final String apiRequestBodyAsJson) {"
+        },
+        {
+          "fact": "update: PUT /v1/clients/{clientId} (@PUT and @Path(\"{clientId}\") at lines 196-197)",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/client/api/ClientsApiResource.java",
+          "line": 207,
+          "evidence": "public String update(@Parameter(description = \"clientId\") @PathParam(\"clientId\") final Long clientId,"
+        },
+        {
+          "fact": "delete: DELETE /v1/clients/{clientId} (@DELETE and @Path at lines 212-213)",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/client/api/ClientsApiResource.java",
+          "line": 218,
+          "evidence": "public String delete(@PathParam(\"clientId\") ...)  with @DELETE/@Path at lines 212-213"
+        }
+      ],
+      "notes": "The external-id variants are update (line 363, PUT /v1/clients/external-id/{externalId}) and delete (line 417)."
+    },
+    {
+      "id": "fi-03",
+      "question": "Which database table does the Client entity map to?",
+      "tool": "get_db_footprint",
+      "expected": [
+        {
+          "fact": "Client maps to table m_client",
+          "file": "fineract-core/src/main/java/org/apache/fineract/portfolio/client/domain/Client.java",
+          "line": 58,
+          "evidence": "@Table(name = \"m_client\", uniqueConstraints = ..."
+        }
+      ],
+      "notes": "Loan maps to m_loan (fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/Loan.java:89)."
+    },
+    {
+      "id": "fi-04",
+      "question": "Which methods of ClientWritePlatformServiceJpaRepositoryImpl write a client row through the repository wrapper?",
+      "tool": "get_callers on table / get_callees",
+      "expected": [
+        {
+          "fact": "deleteClient calls clientRepository.delete",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/client/service/ClientWritePlatformServiceJpaRepositoryImpl.java",
+          "line": 150,
+          "evidence": "this.clientRepository.delete(client);"
+        },
+        {
+          "fact": "createClient calls saveAndFlush (lines 297, 301, 311, 317)",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/client/service/ClientWritePlatformServiceJpaRepositoryImpl.java",
+          "line": 297,
+          "evidence": "this.clientRepository.saveAndFlush(newClient);"
+        },
+        {
+          "fact": "updateClient calls saveAndFlush",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/client/service/ClientWritePlatformServiceJpaRepositoryImpl.java",
+          "line": 613,
+          "evidence": "this.clientRepository.saveAndFlush(clientForUpdate);"
+        },
+        {
+          "fact": "activateClient calls saveAndFlush",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/client/service/ClientWritePlatformServiceJpaRepositoryImpl.java",
+          "line": 719,
+          "evidence": "clientRepository.saveAndFlush(client);"
+        },
+        {
+          "fact": "unassignClientStaff calls saveAndFlush",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/client/service/ClientWritePlatformServiceJpaRepositoryImpl.java",
+          "line": 777,
+          "evidence": "this.clientRepository.saveAndFlush(clientForUpdate);"
+        },
+        {
+          "fact": "assignClientStaff calls saveAndFlush",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/client/service/ClientWritePlatformServiceJpaRepositoryImpl.java",
+          "line": 812,
+          "evidence": "this.clientRepository.saveAndFlush(clientForUpdate);"
+        },
+        {
+          "fact": "closeClient calls saveAndFlush",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/client/service/ClientWritePlatformServiceJpaRepositoryImpl.java",
+          "line": 882,
+          "evidence": "this.clientRepository.saveAndFlush(client);"
+        }
+      ],
+      "notes": "The field clientRepository has type ClientRepositoryWrapper (line 110), not the Spring Data interface. The wrapper methods saveAndFlush (ClientRepositoryWrapper.java:65) and delete (line 69) call the ClientRepository (JpaRepository<Client, Long>, ClientRepository.java:29 in fineract-core). So the table link needs one more hop through the wrapper."
+    },
+    {
+      "id": "fi-05",
+      "question": "Which production code calls ClientReadPlatformService.retrieveOne(Long)? (the call goes through the interface)",
+      "tool": "get_callers",
+      "expected": [
+        {
+          "fact": "Interface method declaration",
+          "file": "fineract-core/src/main/java/org/apache/fineract/portfolio/client/service/ClientReadPlatformService.java",
+          "line": 32,
+          "evidence": "ClientData retrieveOne(Long clientId);"
+        },
+        {
+          "fact": "Implementation",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/client/service/ClientReadPlatformServiceImpl.java",
+          "line": 222,
+          "evidence": "public ClientData retrieveOne(final Long clientId) {"
+        },
+        {
+          "fact": "ClientsApiResource calls it",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/client/api/ClientsApiResource.java",
+          "line": 461,
+          "evidence": "ClientData clientData = clientReadPlatformService.retrieveOne(clientId);"
+        },
+        {
+          "fact": "AccountTransfersReadPlatformServiceImpl calls it 4 times (lines 123, 154, 356, 387)",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/account/service/AccountTransfersReadPlatformServiceImpl.java",
+          "line": 123,
+          "evidence": "fromClient = this.clientReadPlatformService.retrieveOne(mostRelevantFromClientId);"
+        },
+        {
+          "fact": "StandingInstructionReadPlatformServiceImpl calls it 2 times (lines 165, 196)",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/account/service/StandingInstructionReadPlatformServiceImpl.java",
+          "line": 165,
+          "evidence": "fromClient = this.clientReadPlatformService.retrieveOne(mostRelevantFromClientId);"
+        },
+        {
+          "fact": "AccountDetailsReadPlatformServiceJpaRepositoryImpl calls it 2 times (lines 68, 151)",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/accountdetails/service/AccountDetailsReadPlatformServiceJpaRepositoryImpl.java",
+          "line": 68,
+          "evidence": "this.clientReadPlatformService.retrieveOne(clientId);"
+        }
+      ],
+      "notes": "Full list, 17 production call sites in 12 files: AuditReadPlatformServiceImpl:302, AccountTransfersReadPlatformServiceImpl (4), StandingInstructionReadPlatformServiceImpl (2), AccountDetailsReadPlatformServiceJpaRepositoryImpl (2), ClientsApiResource:461, LoansApiResource, GuarantorReadPlatformServiceImpl, LoanReadPlatformServiceImpl, DepositAccountReadPlatformServiceImpl, SavingsAccountTemplateReadPlatformServiceImpl, ShareAccountReadPlatformServiceImpl, WorkingCapitalLoanApplicationReadPlatformServiceImpl. Verify with: git grep -n \"clientReadPlatformService.retrieveOne(\". Test callers (4 lines): ClientReadPlatformServiceImplTest (3), GuarantorReadPlatformServiceImplTest (1)."
+    },
+    {
+      "id": "fi-06",
+      "question": "Which tests cover ClientWritePlatformServiceJpaRepositoryImpl and ClientReadPlatformServiceImpl?",
+      "tool": "get_callers include_tests / get_feature_stack",
+      "expected": [
+        {
+          "fact": "Unit test of the write service",
+          "file": "fineract-provider/src/test/java/org/apache/fineract/portfolio/client/service/ClientWritePlatformServiceJpaRepositoryImplTest.java",
+          "line": 55,
+          "evidence": "public class ClientWritePlatformServiceJpaRepositoryImplTest {"
+        },
+        {
+          "fact": "Unit test of the read service",
+          "file": "fineract-provider/src/test/java/org/apache/fineract/portfolio/client/service/ClientReadPlatformServiceImplTest.java",
+          "line": 1,
+          "evidence": "file ClientReadPlatformServiceImplTest.java (calls retrieveOne 3 times)"
+        }
+      ],
+      "notes": "Integration tests in integration-tests/ call the REST API over HTTP, not the Java methods (for example ClientSearchTest.java:407 mentions GET /api/v1/clients). Do not count them as Java callers."
+    },
+    {
+      "id": "fi-07",
+      "question": "How many classes are mounted at the path /v1/loans?",
+      "tool": "find_method / route search",
+      "expected": [
+        {
+          "fact": "LoansApiResource",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/loanaccount/api/LoansApiResource.java",
+          "line": 193,
+          "evidence": "@Path(\"/v1/loans\")"
+        },
+        {
+          "fact": "LoanTransactionsApiResource",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/loanaccount/api/LoanTransactionsApiResource.java",
+          "line": 88,
+          "evidence": "@Path(\"/v1/loans\")"
+        },
+        {
+          "fact": "LoanChargesApiResource",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/loanaccount/api/LoanChargesApiResource.java",
+          "line": 70,
+          "evidence": "@Path(\"/v1/loans\")"
+        },
+        {
+          "fact": "LoanAccountLockApiResource",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/cob/api/LoanAccountLockApiResource.java",
+          "line": 34,
+          "evidence": "@Path(\"/v1/loans\")"
+        },
+        {
+          "fact": "LoanCOBCatchUpApiResource",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/cob/api/LoanCOBCatchUpApiResource.java",
+          "line": 41,
+          "evidence": "@Path(\"/v1/loans\")"
+        },
+        {
+          "fact": "LoanInterestPauseApiResource",
+          "file": "fineract-loan/src/main/java/org/apache/fineract/portfolio/interestpauses/api/LoanInterestPauseApiResource.java",
+          "line": 52,
+          "evidence": "@Path(\"/v1/loans\")"
+        },
+        {
+          "fact": "LoanOriginatorsApiResource",
+          "file": "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/api/LoanOriginatorsApiResource.java",
+          "line": 51,
+          "evidence": "@Path(\"/v1/loans\")"
+        },
+        {
+          "fact": "LoanBuyDownFeeApiResource",
+          "file": "fineract-progressive-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/api/LoanBuyDownFeeApiResource.java",
+          "line": 53,
+          "evidence": "@Path(\"/v1/loans\")"
+        },
+        {
+          "fact": "LoanCapitalizedIncomeApiResource",
+          "file": "fineract-progressive-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/api/LoanCapitalizedIncomeApiResource.java",
+          "line": 53,
+          "evidence": "@Path(\"/v1/loans\")"
+        }
+      ],
+      "notes": "Exactly 9 classes with @Path(\"/v1/loans\") at class level (git grep -n -E '^@Path\\(\"/v1/loans\"\\)'). The REST API is split over several Gradle modules."
+    },
+    {
+      "id": "fi-08",
+      "question": "Which Spring Data repository handles the Loan entity and which table does it use?",
+      "tool": "get_db_footprint",
+      "expected": [
+        {
+          "fact": "LoanRepository is a JpaRepository<Loan, Long>",
+          "file": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/LoanRepository.java",
+          "line": 37,
+          "evidence": "public interface LoanRepository extends JpaRepository<Loan, Long>, JpaSpecificationExecutor<Loan> {"
+        },
+        {
+          "fact": "Loan maps to table m_loan",
+          "file": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/Loan.java",
+          "line": 89,
+          "evidence": "@Table(name = \"m_loan\", ..."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "fi-09",
+      "question": "Which method of ClientsApiResource creates a client and what command does it log?",
+      "tool": "get_callees",
+      "expected": [
+        {
+          "fact": "create builds the createClient command and calls logCommandSource",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/client/api/ClientsApiResource.java",
+          "line": 184,
+          "evidence": "public String create(@Parameter(hidden = true) final String apiRequestBodyAsJson) {"
+        },
+        {
+          "fact": "it calls commandsSourceWritePlatformService.logCommandSource",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/client/api/ClientsApiResource.java",
+          "line": 191,
+          "evidence": "final CommandProcessingResult result = commandsSourceWritePlatformService.logCommandSource(commandRequest);"
+        }
+      ],
+      "notes": "The resource does not call ClientWritePlatformService directly. The command source dispatches to a handler at runtime (command handlers in client/handler/, for example ActivateClientCommandHandler.java:35 holds a ClientWritePlatformService). A static graph shows create -> logCommandSource only; the handler link is dynamic. The answer must not claim a direct edge from create to createClient."
+    },
+    {
+      "id": "fi-10",
+      "question": "Which SQL in ClientReadPlatformServiceImpl reads the table m_client?",
+      "tool": "get_db_footprint",
+      "expected": [
+        {
+          "fact": "SQL text \"from m_client c\" in the client mapper query builders",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/client/service/ClientReadPlatformServiceImpl.java",
+          "line": 373,
+          "evidence": "sqlBuilder.append(\"from m_client c \");"
+        },
+        {
+          "fact": "second SQL builder with \"from m_client c\"",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/client/service/ClientReadPlatformServiceImpl.java",
+          "line": 537,
+          "evidence": "builder.append(\"from m_client c \");"
+        },
+        {
+          "fact": "third SQL builder with \"from m_client c\"",
+          "file": "fineract-provider/src/main/java/org/apache/fineract/portfolio/client/service/ClientReadPlatformServiceImpl.java",
+          "line": 657,
+          "evidence": "builder.append(\"from m_client c \");"
+        }
+      ],
+      "notes": "The service reads m_client with JdbcTemplate and SQL strings (also joins m_group_client at line 513, m_client_identifier at line 577). The lines are inside mapper classes and methods of the Impl. The check is: the graph gives ClientReadPlatformServiceImpl members a reads edge to table m_client. If the extractor cannot resolve a string built with a StringBuilder, a missing edge is acceptable but a wrong table is not."
+    }
+  ]
+}

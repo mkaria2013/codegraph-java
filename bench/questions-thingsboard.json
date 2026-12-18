@@ -1,0 +1,267 @@
+{
+  "project": "thingsboard",
+  "ref": "tag v4.4.2, commit 1a752bb67f83690630ce92ef67310bb35d6badd9",
+  "note": "Ground truth taken by reading the source. Paths are relative to the project root. Line numbers are 1-based and belong to this commit.",
+  "questions": [
+    {
+      "id": "tb-01",
+      "question": "What is the route of DeviceController.getDeviceById?",
+      "tool": "find_method",
+      "expected": [
+        {
+          "fact": "Class path /api",
+          "file": "application/src/main/java/org/thingsboard/server/controller/DeviceController.java",
+          "line": 127,
+          "evidence": "@RequestMapping(\"/api\")"
+        },
+        {
+          "fact": "Method path /device/{deviceId} (GET) in the value attribute, so the route is /api/device/{deviceId}",
+          "file": "application/src/main/java/org/thingsboard/server/controller/DeviceController.java",
+          "line": 147,
+          "evidence": "@RequestMapping(value = \"/device/{deviceId}\", method = RequestMethod.GET)  (method getDeviceById at line 149)"
+        }
+      ],
+      "notes": "The method path is in the value attribute of @RequestMapping together with method=. DeviceController extends BaseController (line 130). DELETE on the same path is deleteDevice (route line 247, method line 249)."
+    },
+    {
+      "id": "tb-02",
+      "question": "Which routes does DeviceController expose for saving a device?",
+      "tool": "find_method / get_feature_stack",
+      "expected": [
+        {
+          "fact": "saveDevice: POST /api/device",
+          "file": "application/src/main/java/org/thingsboard/server/controller/DeviceController.java",
+          "line": 179,
+          "evidence": "@RequestMapping(value = \"/device\", method = RequestMethod.POST)  (method saveDevice at line 181)"
+        },
+        {
+          "fact": "saveDeviceWithCredentials: POST /api/device-with-credentials",
+          "file": "application/src/main/java/org/thingsboard/server/controller/DeviceController.java",
+          "line": 223,
+          "evidence": "@RequestMapping(value = \"/device-with-credentials\", method = RequestMethod.POST)  (method at line 225)"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "tb-03",
+      "question": "Which database table does the DeviceEntity map to?",
+      "tool": "get_db_footprint",
+      "expected": [
+        {
+          "fact": "DeviceEntity uses the constant ModelConstants.DEVICE_TABLE_NAME",
+          "file": "dao/src/main/java/org/thingsboard/server/dao/model/sql/DeviceEntity.java",
+          "line": 15,
+          "evidence": "@Table(name = ModelConstants.DEVICE_TABLE_NAME)"
+        },
+        {
+          "fact": "The constant has the value \"device\"",
+          "file": "dao/src/main/java/org/thingsboard/server/dao/model/ModelConstants.java",
+          "line": 181,
+          "evidence": "public static final String DEVICE_TABLE_NAME = \"device\";"
+        }
+      ],
+      "notes": "The @Table name is a constant, not a string literal. A correct answer says table device (or says the name is the constant DEVICE_TABLE_NAME). A wrong table name is a failure; a table node named with the constant text is acceptable only if the answer also gives the value."
+    },
+    {
+      "id": "tb-04",
+      "question": "Which Spring Data repository serves DeviceEntity and how many @Query methods does it have?",
+      "tool": "find_method",
+      "expected": [
+        {
+          "fact": "DeviceRepository is a JpaRepository<DeviceEntity, UUID>",
+          "file": "dao/src/main/java/org/thingsboard/server/dao/sql/device/DeviceRepository.java",
+          "line": 26,
+          "evidence": "public interface DeviceRepository extends JpaRepository<DeviceEntity, UUID>, ExportableEntityRepository<DeviceEntity> {"
+        },
+        {
+          "fact": "The file has 30 @Query annotations (first at line 71)",
+          "file": "dao/src/main/java/org/thingsboard/server/dao/sql/device/DeviceRepository.java",
+          "line": 71,
+          "evidence": "@Query(\"SELECT d FROM DeviceEntity d WHERE d.tenantId = :tenantId \" +"
+        }
+      ],
+      "notes": "Count with: grep -c \"@Query\" DeviceRepository.java = 30."
+    },
+    {
+      "id": "tb-05",
+      "question": "Which production methods call TbDeviceService.delete?",
+      "tool": "get_callers",
+      "expected": [
+        {
+          "fact": "DeviceController.deleteDevice",
+          "file": "application/src/main/java/org/thingsboard/server/controller/DeviceController.java",
+          "line": 254,
+          "evidence": "tbDeviceService.delete(device, getCurrentUser());"
+        },
+        {
+          "fact": "DefaultIotHubService.deleteDevicePackageEntity",
+          "file": "application/src/main/java/org/thingsboard/server/service/iot_hub/DefaultIotHubService.java",
+          "line": 1017,
+          "evidence": "tbDeviceService.delete(device, user);"
+        },
+        {
+          "fact": "DefaultSolutionService.deleteEntity",
+          "file": "application/src/main/java/org/thingsboard/server/service/solutions/DefaultSolutionService.java",
+          "line": 2157,
+          "evidence": "tbDeviceService.delete(device, user);"
+        }
+      ],
+      "notes": "Exactly 3 production call sites (git grep -n \"tbDeviceService.delete(\"). The interface TbDeviceService (service/entitiy/device/TbDeviceService.java) has two overloads: delete(Device, User) at line 38 and delete(DeviceId, User) at line 40. DefaultTbDeviceService (line 43, @Service) implements it. A correct answer uses the overload with the right parameter type."
+    },
+    {
+      "id": "tb-06",
+      "question": "Which methods of DeviceController call TbDeviceService?",
+      "tool": "get_callees",
+      "expected": [
+        {
+          "fact": "saveDevice calls tbDeviceService.save (inside a lambda)",
+          "file": "application/src/main/java/org/thingsboard/server/controller/DeviceController.java",
+          "line": 197,
+          "evidence": "return tbDeviceService.save(device1, accessToken, entityGroups, new NameConflictStrategy(...), user);"
+        },
+        {
+          "fact": "saveDeviceWithCredentials calls saveDeviceWithCredentials",
+          "file": "application/src/main/java/org/thingsboard/server/controller/DeviceController.java",
+          "line": 240,
+          "evidence": "tbDeviceService.saveDeviceWithCredentials(device1, credentials, entityGroup, ...)"
+        },
+        {
+          "fact": "deleteDevice calls delete",
+          "file": "application/src/main/java/org/thingsboard/server/controller/DeviceController.java",
+          "line": 254,
+          "evidence": "tbDeviceService.delete(device, getCurrentUser());"
+        },
+        {
+          "fact": "getDeviceCredentialsByDeviceId calls getDeviceCredentialsByDeviceId",
+          "file": "application/src/main/java/org/thingsboard/server/controller/DeviceController.java",
+          "line": 268,
+          "evidence": "return tbDeviceService.getDeviceCredentialsByDeviceId(device, getCurrentUser());"
+        },
+        {
+          "fact": "updateDeviceCredentials calls updateDeviceCredentials",
+          "file": "application/src/main/java/org/thingsboard/server/controller/DeviceController.java",
+          "line": 300,
+          "evidence": "return tbDeviceService.updateDeviceCredentials(device, deviceCredentials, getCurrentUser());"
+        },
+        {
+          "fact": "claimDevice calls claimDevice",
+          "file": "application/src/main/java/org/thingsboard/server/controller/DeviceController.java",
+          "line": 619,
+          "evidence": "tbDeviceService.claimDevice(tenantId, device, customerId, secretKey, user)"
+        },
+        {
+          "fact": "reClaimDevice calls reclaimDevice",
+          "file": "application/src/main/java/org/thingsboard/server/controller/DeviceController.java",
+          "line": 663,
+          "evidence": "tbDeviceService.reclaimDevice(tenantId, device, user)"
+        },
+        {
+          "fact": "assignDeviceToTenant calls assignDeviceToTenant",
+          "file": "application/src/main/java/org/thingsboard/server/controller/DeviceController.java",
+          "line": 706,
+          "evidence": "return tbDeviceService.assignDeviceToTenant(device, newTenant, getCurrentUser());"
+        }
+      ],
+      "notes": "Calls inside lambdas belong to the enclosing method (saveDevice, saveDeviceWithCredentials). The field type is the interface TbDeviceService (line 141); the callee through the graph is the interface method, with the implementation reached through implements edges."
+    },
+    {
+      "id": "tb-07",
+      "question": "Which repository method runs a native SQL query on the device table?",
+      "tool": "find_method / get_db_footprint",
+      "expected": [
+        {
+          "fact": "DeviceRepository.findByTenantIdAndExternalId runs native SQL \"SELECT * FROM device ...\"",
+          "file": "dao/src/main/java/org/thingsboard/server/dao/sql/device/DeviceRepository.java",
+          "line": 181,
+          "evidence": "@Query(value = \"SELECT * FROM device WHERE tenant_id = :tenantId AND external_id = :externalId LIMIT 1\", nativeQuery = true)  (method at line 182)"
+        }
+      ],
+      "notes": "The SQL text names the table device, which equals the table of DeviceEntity (DEVICE_TABLE_NAME = \"device\")."
+    },
+    {
+      "id": "tb-08",
+      "question": "Which methods in module dao are scheduled jobs (@Scheduled)?",
+      "tool": "find_method (role Scheduled)",
+      "expected": [
+        {
+          "fact": "SqlDaoCallsAspect.printStats",
+          "file": "dao/src/main/java/org/thingsboard/server/dao/aspect/SqlDaoCallsAspect.java",
+          "line": 54,
+          "evidence": "@Scheduled(initialDelayString = \"${sql.log_tenant_stats_interval_ms:60000}\", ...)  (method printStats at line 56)"
+        },
+        {
+          "fact": "CassandraBufferedRateReadExecutor.printStats",
+          "file": "dao/src/main/java/org/thingsboard/server/dao/nosql/CassandraBufferedRateReadExecutor.java",
+          "line": 47,
+          "evidence": "@Scheduled(fixedDelayString = \"${cassandra.query.rate_limit_print_interval_ms}\")"
+        },
+        {
+          "fact": "CassandraBufferedRateWriteExecutor.printStats",
+          "file": "dao/src/main/java/org/thingsboard/server/dao/nosql/CassandraBufferedRateWriteExecutor.java",
+          "line": 47,
+          "evidence": "@Scheduled(fixedDelayString = \"${cassandra.query.rate_limit_print_interval_ms}\")"
+        },
+        {
+          "fact": "CitusRoutingRefreshScheduler.refresh",
+          "file": "dao/src/main/java/org/thingsboard/server/dao/sql/citus/routing/CitusRoutingRefreshScheduler.java",
+          "line": 32,
+          "evidence": "@Scheduled(fixedDelayString = \"${database.citus.smart_routing.placement_refresh_interval_ms:300000}\")"
+        },
+        {
+          "fact": "BasicLicenseActivationService (retry task)",
+          "file": "dao/src/main/java/org/thingsboard/server/dao/subscription/BasicLicenseActivationService.java",
+          "line": 751,
+          "evidence": "@Scheduled(fixedRate = ACTIVATION_RETRY_INTERVAL_MINUTES, ...)"
+        },
+        {
+          "fact": "NonProductionEntitlementEnforcer",
+          "file": "dao/src/main/java/org/thingsboard/server/dao/subscription/NonProductionEntitlementEnforcer.java",
+          "line": 44,
+          "evidence": "@Scheduled(fixedRate = ENFORCEMENT_INTERVAL_MINUTES, timeUnit = TimeUnit.MINUTES)"
+        }
+      ],
+      "notes": "The 6 @Scheduled sites are under dao/src/main (git grep -n \"@Scheduled\" -- dao/src/main). Each belongs to a method; the method gets role Scheduled."
+    },
+    {
+      "id": "tb-09",
+      "question": "Which tests cover DeviceController?",
+      "tool": "get_callers include_tests / find_method",
+      "expected": [
+        {
+          "fact": "DeviceControllerTest extends AbstractControllerTest",
+          "file": "application/src/test/java/org/thingsboard/server/controller/DeviceControllerTest.java",
+          "line": 97,
+          "evidence": "public class DeviceControllerTest extends AbstractControllerTest {"
+        },
+        {
+          "fact": "CitusDeviceControllerTest extends DeviceControllerTest",
+          "file": "application/src/test/java/org/thingsboard/server/controller/CitusDeviceControllerTest.java",
+          "line": 8,
+          "evidence": "public class CitusDeviceControllerTest extends DeviceControllerTest {"
+        }
+      ],
+      "notes": "The tests call the controller over HTTP (MockMvc), so no Java call edge to DeviceController methods is expected. The naming link (DeviceControllerTest -> DeviceController) is the evidence. DeviceServiceTest (dao/src/test/.../dao/service/DeviceServiceTest.java) tests the DAO service, not the controller."
+    },
+    {
+      "id": "tb-10",
+      "question": "How many REST controller classes does the application module have, and what is the base path of DeviceController?",
+      "tool": "get_feature_stack / layer Api",
+      "expected": [
+        {
+          "fact": "DeviceController is a @RestController",
+          "file": "application/src/main/java/org/thingsboard/server/controller/DeviceController.java",
+          "line": 125,
+          "evidence": "@RestController"
+        },
+        {
+          "fact": "Base path /api",
+          "file": "application/src/main/java/org/thingsboard/server/controller/DeviceController.java",
+          "line": 127,
+          "evidence": "@RequestMapping(\"/api\")"
+        }
+      ],
+      "notes": "Project-wide: 107 @RestController occurrences in .java files (git grep -c). Do not rely on this count in an answer unless the tool lists the controllers; the check is that DeviceController is in layer Api and its methods have routes that start with /api."
+    }
+  ]
+}

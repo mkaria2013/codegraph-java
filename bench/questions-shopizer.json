@@ -1,0 +1,219 @@
+{
+  "project": "shopizer",
+  "ref": "tag v3.2.5, commit 9a1602a664ab882b5420ff4339db45af44a48423",
+  "note": "Ground truth taken by reading the source. Paths are relative to the project root. Line numbers are 1-based and belong to this commit.",
+  "questions": [
+    {
+      "id": "sh-01",
+      "question": "What is the route of ProductApi.get (get a product by id)?",
+      "tool": "find_method",
+      "expected": [
+        {
+          "fact": "Class path /api/v1",
+          "file": "sm-shop/src/main/java/com/salesmanager/shop/store/api/v1/product/ProductApi.java",
+          "line": 71,
+          "evidence": "@RequestMapping(\"/api/v1\")"
+        },
+        {
+          "fact": "Method path /product/{id} (GET), so the route is /api/v1/product/{id}",
+          "file": "sm-shop/src/main/java/com/salesmanager/shop/store/api/v1/product/ProductApi.java",
+          "line": 308,
+          "evidence": "@RequestMapping(value = \"/product/{id}\", method = RequestMethod.GET)  (method get at line 315)"
+        }
+      ],
+      "notes": "ProductApi is annotated @Controller (line 70), not @RestController. Its methods have @ResponseBody, so the layer is Api by the design rule (@Controller + @ResponseBody)."
+    },
+    {
+      "id": "sh-02",
+      "question": "Which routes does ProductApi.create (create a product) serve?",
+      "tool": "find_method",
+      "expected": [
+        {
+          "fact": "create has two paths and the verb POST: /private/product and /auth/products under /api/v1",
+          "file": "sm-shop/src/main/java/com/salesmanager/shop/store/api/v1/product/ProductApi.java",
+          "line": 106,
+          "evidence": "@RequestMapping(value = { \"/private/product\", \"/auth/products\" }, ... method = RequestMethod.POST)  (method create at line 113)"
+        }
+      ],
+      "notes": "One method, two route paths: /api/v1/private/product and /api/v1/auth/products. The graph has one route field per node. A correct answer gives at least one of the two paths exactly and must not invent a third. Same pattern for update (line 123, PUT, /private/product/{id} and /auth/product/{id}) and delete (line 170, DELETE)."
+    },
+    {
+      "id": "sh-03",
+      "question": "Which database table does the Product entity map to, and which table does Order map to?",
+      "tool": "get_db_footprint",
+      "expected": [
+        {
+          "fact": "Product maps to table PRODUCT",
+          "file": "sm-core-model/src/main/java/com/salesmanager/core/model/catalog/product/Product.java",
+          "line": 52,
+          "evidence": "@Table(name = \"PRODUCT\", uniqueConstraints=..."
+        },
+        {
+          "fact": "Order maps to table ORDERS",
+          "file": "sm-core-model/src/main/java/com/salesmanager/core/model/order/Order.java",
+          "line": 45,
+          "evidence": "@Table (name=\"ORDERS\")"
+        },
+        {
+          "fact": "Customer maps to table CUSTOMER",
+          "file": "sm-core-model/src/main/java/com/salesmanager/core/model/customer/Customer.java",
+          "line": 53,
+          "evidence": "@Table(name = \"CUSTOMER\", ..."
+        }
+      ],
+      "notes": "Note the Order entity maps to ORDERS, not ORDER (reserved word)."
+    },
+    {
+      "id": "sh-04",
+      "question": "Which methods of ProductApi call productService.getById?",
+      "tool": "get_callers",
+      "expected": [
+        {
+          "fact": "addProductToCategory",
+          "file": "sm-shop/src/main/java/com/salesmanager/shop/store/api/v1/product/ProductApi.java",
+          "line": 406,
+          "evidence": "Product product = productService.getById(productId);"
+        },
+        {
+          "fact": "removeProductFromCategory",
+          "file": "sm-shop/src/main/java/com/salesmanager/shop/store/api/v1/product/ProductApi.java",
+          "line": 443,
+          "evidence": "Product product = productService.getById(productId);"
+        },
+        {
+          "fact": "changeProductOrder",
+          "file": "sm-shop/src/main/java/com/salesmanager/shop/store/api/v1/product/ProductApi.java",
+          "line": 493,
+          "evidence": "Product p = productService.getById(id);"
+        }
+      ],
+      "notes": "Exactly 3 calls in ProductApi. The service type is ProductService (interface, ProductService.java:22) which inherits getById from the generic base SalesManagerEntityService<Long, Product> (SalesManagerEntityService.java:58: E getById(K id)). The call target is a method of a generic base interface. If the extractor cannot resolve it, a missing edge is acceptable; an edge to ProductRepositoryCustom.getById would be wrong."
+    },
+    {
+      "id": "sh-05",
+      "question": "Which ProductApi methods call ProductCommonFacade.saveProduct?",
+      "tool": "get_callers",
+      "expected": [
+        {
+          "fact": "create calls productCommonFacade.saveProduct",
+          "file": "sm-shop/src/main/java/com/salesmanager/shop/store/api/v1/product/ProductApi.java",
+          "line": 117,
+          "evidence": "productCommonFacade.saveProduct(merchantStore, product, language);"
+        },
+        {
+          "fact": "update (PUT) calls productCommonFacade.saveProduct",
+          "file": "sm-shop/src/main/java/com/salesmanager/shop/store/api/v1/product/ProductApi.java",
+          "line": 138,
+          "evidence": "PersistableProduct saved = productCommonFacade.saveProduct(merchantStore, product,"
+        }
+      ],
+      "notes": "update is overloaded in ProductApi: update(Long, PersistableProduct, ...) at line 127 (PUT) and update(...) at line 158 (PATCH, calls productCommonFacade.update at line 164). Only the PUT overload calls saveProduct."
+    },
+    {
+      "id": "sh-06",
+      "question": "Which route deletes a product and what does it call?",
+      "tool": "get_callees",
+      "expected": [
+        {
+          "fact": "DELETE /api/v1/private/product/{id} and /api/v1/auth/product/{id}",
+          "file": "sm-shop/src/main/java/com/salesmanager/shop/store/api/v1/product/ProductApi.java",
+          "line": 170,
+          "evidence": "@RequestMapping(value = { \"/private/product/{id}\", \"/auth/product/{id}\" }, method = RequestMethod.DELETE)  (method delete at line 173)"
+        },
+        {
+          "fact": "delete calls productCommonFacade.deleteProduct",
+          "file": "sm-shop/src/main/java/com/salesmanager/shop/store/api/v1/product/ProductApi.java",
+          "line": 175,
+          "evidence": "productCommonFacade.deleteProduct(id, merchantStore);"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "sh-07",
+      "question": "Which Spring Data repository serves Product and does it have native queries?",
+      "tool": "find_method / get_db_footprint",
+      "expected": [
+        {
+          "fact": "ProductRepository extends JpaRepository<Product, Long>, ProductRepositoryCustom",
+          "file": "sm-core/src/main/java/com/salesmanager/core/business/repositories/catalog/product/ProductRepository.java",
+          "line": 11,
+          "evidence": "public interface ProductRepository extends JpaRepository<Product, Long>, ProductRepositoryCustom {"
+        },
+        {
+          "fact": "existsBySku is a native query on Product",
+          "file": "sm-core/src/main/java/com/salesmanager/core/business/repositories/catalog/product/ProductRepository.java",
+          "line": 14,
+          "evidence": "@Query(value=\"select case when count(p)> 0 then true else false end\""
+        },
+        {
+          "fact": "findBySku is a native query on PRODUCT",
+          "file": "sm-core/src/main/java/com/salesmanager/core/business/repositories/catalog/product/ProductRepository.java",
+          "line": 22,
+          "evidence": "value = \"select p.PRODUCT_ID from {h-schema}PRODUCT p join {h-schema}MERCHANT_STORE m ..."
+        }
+      ],
+      "notes": "The custom part is ProductRepositoryCustom (ProductRepositoryCustom.java) with the implementation ProductRepositoryImpl (ProductRepositoryImpl.java:39 getById(Long, MerchantStore), line 44 getById(Long), line 1178 getById(Long, MerchantStore, Language)). The SQL uses the placeholder {h-schema} before the table name."
+    },
+    {
+      "id": "sh-08",
+      "question": "Which tests cover the product REST API?",
+      "tool": "get_callers include_tests / get_feature_stack",
+      "expected": [
+        {
+          "fact": "ProductManagementAPIIntegrationTest posts to /api/v1/private/product",
+          "file": "sm-shop/src/test/java/com/salesmanager/test/shop/integration/product/ProductManagementAPIIntegrationTest.java",
+          "line": 105,
+          "evidence": "\"/api/v1/private/product?store=\" + Constants.DEFAULT_STORE, entity, PersistableProduct.class);"
+        },
+        {
+          "fact": "ProductV2ManagementAPIIntegrationTest",
+          "file": "sm-shop/src/test/java/com/salesmanager/test/shop/integration/product/ProductV2ManagementAPIIntegrationTest.java",
+          "line": 1,
+          "evidence": "file (integration test for the v2 product API)"
+        }
+      ],
+      "notes": "These are HTTP integration tests (SpringBootTest, RANDOM_PORT, ProductManagementAPIIntegrationTest.java:49). They give no Java call edge to ProductApi. sm-core/src/test/java/com/salesmanager/test/catalog/ProductTest.java tests the product service layer."
+    },
+    {
+      "id": "sh-09",
+      "question": "Which route calculates the price of a product and which facade method does it call?",
+      "tool": "find_method / get_callees",
+      "expected": [
+        {
+          "fact": "POST /api/v1/product/{id}/price",
+          "file": "sm-shop/src/main/java/com/salesmanager/shop/store/api/v1/product/ProductApi.java",
+          "line": 336,
+          "evidence": "@RequestMapping(value = \"/product/{id}/price\", method = RequestMethod.POST)  (method price at line 343)"
+        },
+        {
+          "fact": "price calls productFacade.getProductPrice",
+          "file": "sm-shop/src/main/java/com/salesmanager/shop/store/api/v1/product/ProductApi.java",
+          "line": 347,
+          "evidence": "return productFacade.getProductPrice(id, variants, merchantStore, language);"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "sh-10",
+      "question": "How many code sites call productService.getById in production code? (grep also shows one comment)",
+      "tool": "get_callers",
+      "expected": [
+        {
+          "fact": "24 call sites in code, 1 hit inside a block comment (ProductPriceApi.java:60 is a comment and must not count)",
+          "file": "sm-shop/src/main/java/com/salesmanager/shop/store/api/v1/product/ProductPriceApi.java",
+          "line": 60,
+          "evidence": "* try { // get the product Product product = productService.getById(id);"
+        },
+        {
+          "fact": "Core service callers: CategoryServiceImpl, ProductReviewServiceImpl, OrderServiceImpl",
+          "file": "sm-core/src/main/java/com/salesmanager/core/business/services/order/OrderServiceImpl.java",
+          "line": 197,
+          "evidence": "Product p = productService.getById(orderProduct.getId());"
+        }
+      ],
+      "notes": "Command: git grep -n \"productService.getById(\" -- \"*.java\" excluding /test/ gives 25 lines. Minus the comment line = 24. Sites: CategoryServiceImpl:262, ProductReviewServiceImpl:67, OrderServiceImpl:197; shop: PersistableProductAttributeMapper:111, PersistableProductReviewPopulator:81, PersistableOrderProductPopulator:66, ProductApi 406/443/493, ProductGroupApi 172/215, ProductImageApi 95/215/272, ProductRelationshipApi:115, ProductReviewApi:118, ProductVariantApi (v2):124, ProductCommonFacadeImpl 96/120/155/195/392, ProductFacadeImpl:76, ProductOptionFacadeImpl:333. All are through the field of type ProductService (check the field type per file before you count a miss as an extractor error)."
+    }
+  ]
+}

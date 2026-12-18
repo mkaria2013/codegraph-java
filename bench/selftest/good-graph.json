@@ -1,0 +1,145 @@
+{
+ "meta": {
+  "language": "java"
+ },
+ "nodes": [
+  {
+   "id": "demo.OwnerController",
+   "name": "OwnerController",
+   "cls": "demo.OwnerController",
+   "ns": "demo",
+   "layer": "Api",
+   "kind": "Type",
+   "file": "src/main/java/demo/OwnerController.java",
+   "line": 5,
+   "lineEnd": 17,
+   "route": null,
+   "role": null,
+   "summary": null,
+   "hash": "X"
+  },
+  {
+   "id": "demo.OwnerController.pets(int)",
+   "name": "pets",
+   "cls": "demo.OwnerController",
+   "ns": "demo",
+   "layer": "Api",
+   "kind": "Method",
+   "file": "src/main/java/demo/OwnerController.java",
+   "line": 13,
+   "lineEnd": 16,
+   "route": "/api/owners/{ownerId}/pets",
+   "role": null,
+   "summary": null,
+   "hash": "X"
+  },
+  {
+   "id": "demo.OwnerService",
+   "name": "OwnerService",
+   "cls": "demo.OwnerService",
+   "ns": "demo",
+   "layer": "Service",
+   "kind": "Type",
+   "file": "src/main/java/demo/OwnerService.java",
+   "line": 4,
+   "lineEnd": 17,
+   "route": null,
+   "role": null,
+   "summary": null,
+   "hash": "X"
+  },
+  {
+   "id": "demo.OwnerService.findPets(int)",
+   "name": "findPets",
+   "cls": "demo.OwnerService",
+   "ns": "demo",
+   "layer": "Service",
+   "kind": "Method",
+   "file": "src/main/java/demo/OwnerService.java",
+   "line": 11,
+   "lineEnd": 13,
+   "route": null,
+   "role": null,
+   "summary": null,
+   "hash": "X"
+  },
+  {
+   "id": "demo.OwnerService.other()",
+   "name": "other",
+   "cls": "demo.OwnerService",
+   "ns": "demo",
+   "layer": "Service",
+   "kind": "Method",
+   "file": "src/main/java/demo/OwnerService.java",
+   "line": 15,
+   "lineEnd": 17,
+   "route": null,
+   "role": null,
+   "summary": null,
+   "hash": "X"
+  },
+  {
+   "id": "demo.OwnerService..ctor(demo.OwnerRepository)",
+   "name": ".ctor",
+   "cls": "demo.OwnerService",
+   "ns": "demo",
+   "layer": "Service",
+   "kind": "Method",
+   "file": "src/main/java/demo/OwnerService.java",
+   "line": 7,
+   "lineEnd": 9,
+   "route": null,
+   "role": null,
+   "summary": null,
+   "hash": "X"
+  },
+  {
+   "id": "demo.OwnerRepository.findByName(java.lang.String)",
+   "name": "findByName",
+   "cls": "demo.OwnerRepository",
+   "ns": "demo",
+   "layer": "Repository",
+   "kind": "Method",
+   "file": "src/main/java/demo/OwnerRepository.java",
+   "line": 5,
+   "lineEnd": 5,
+   "route": null,
+   "role": null,
+   "summary": null,
+   "hash": "X"
+  },
+  {
+   "id": "table:owners",
+   "name": "owners",
+   "cls": "Owner",
+   "ns": "demo",
+   "layer": "Table",
+   "kind": "Table",
+   "file": "src/main/java/demo/Owner.java",
+   "line": 5,
+   "lineEnd": 7,
+   "route": null,
+   "role": null,
+   "summary": null,
+   "hash": "X"
+  }
+ ],
+ "edges": [
+  {
+   "from": "demo.OwnerController.pets(int)",
+   "to": "demo.OwnerService.findPets(int)",
+   "type": "calls"
+  },
+  {
+   "from": "demo.OwnerController",
+   "to": "demo.OwnerController.pets(int)",
+   "type": "contains"
+  },
+  {
+   "from": "demo.OwnerRepository.findByName(java.lang.String)",
+   "to": "table:owners",
+   "type": "reads"
+  }
+ ],
+ "commits": []
+}
