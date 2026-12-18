@@ -455,7 +455,9 @@ final class PersistenceWorker {
         for (io.codegraph.java.pipeline.SourceUnit u : ctx.units) {
             for (ClassOrInterfaceDeclaration t : u.cu().findAll(ClassOrInterfaceDeclaration.class)) {
                 if (!t.isInterface()) continue;
-                boolean mapper = Lookup.annotation(t, "Mapper") != null;
+                // MapStruct has an annotation with the same name. Only the MyBatis one makes the type a mapper.
+                boolean mapper = Lookup.annotation(t, "Mapper") != null && u.cu().getImports().stream()
+                        .anyMatch(i -> i.getNameAsString().startsWith("org.apache.ibatis"));
                 for (MethodDeclaration m : t.getMethods()) {
                     for (AnnotationExpr a : m.getAnnotations()) {
                         if (!MYBATIS_SQL.contains(a.getName().getIdentifier())) continue;
